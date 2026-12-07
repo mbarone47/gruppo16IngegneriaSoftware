@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['salva_0',['salva',['../interfaceprenotazioneaule16_1_1persistence_1_1_archivio_repository.html#a7dea8f389d0f57659f2eac38ab9cdf3f',1,'prenotazioneaule16.persistence.ArchivioRepository.salva()'],['../classprenotazioneaule16_1_1persistence_1_1_json_archivio_repository.html#afc849554218fa9aede996d15ccca3b2a',1,'prenotazioneaule16.persistence.JsonArchivioRepository.salva()']]],
+  ['salvaarchivio_1',['salvaArchivio',['../classprenotazioneaule16_1_1service_1_1_sistema_prenotazioni.html#aaa327b1d6be4832530761b61bb888c3f',1,'prenotazioneaule16::service::SistemaPrenotazioni']]],
+  ['setaula_2',['setAula',['../classprenotazioneaule16_1_1model_1_1_prenotazione.html#af55729c3c381a34a767398ca7e456f7d',1,'prenotazioneaule16::model::Prenotazione']]],
+  ['setcapienza_3',['setCapienza',['../classprenotazioneaule16_1_1model_1_1_aula.html#a893bbeac2d7b3de15da80c29ac8a7965',1,'prenotazioneaule16::model::Aula']]],
+  ['setcognome_4',['setCognome',['../classprenotazioneaule16_1_1model_1_1_docente.html#ab0116d0c815b400377203893d0273168',1,'prenotazioneaule16::model::Docente']]],
+  ['setdata_5',['setData',['../classprenotazioneaule16_1_1model_1_1_prenotazione.html#addd6931e4d37976e079d5f21a84e0e1b',1,'prenotazioneaule16::model::Prenotazione']]],
+  ['setdatafinericorrenza_6',['setDataFineRicorrenza',['../classprenotazioneaule16_1_1model_1_1_prenotazione.html#a7e19cadca4753a297a15cddb906a7c51',1,'prenotazioneaule16::model::Prenotazione']]],
+  ['setdenominazione_7',['setDenominazione',['../classprenotazioneaule16_1_1model_1_1_prenotazione.html#a1689e63799a798a21f5cb2fa8e309d75',1,'prenotazioneaule16::model::Prenotazione']]],
+  ['setdocente_8',['setDocente',['../classprenotazioneaule16_1_1model_1_1_prenotazione.html#a4f653f69d905a2465707c0ae53b3a7df',1,'prenotazioneaule16::model::Prenotazione']]],
+  ['setedificio_9',['setEdificio',['../classprenotazioneaule16_1_1model_1_1_aula.html#a8b1506df75ff8916b5d445738328ed49',1,'prenotazioneaule16::model::Aula']]],
+  ['setelettrificata_10',['setElettrificata',['../classprenotazioneaule16_1_1model_1_1_aula.html#a21cce398b92b7ac65d13692abfe86af9',1,'prenotazioneaule16::model::Aula']]],
+  ['setemailistituzionale_11',['setEmailIstituzionale',['../classprenotazioneaule16_1_1model_1_1_docente.html#aa1283d1a8ebe1aa874171ca02c3ae41b',1,'prenotazioneaule16::model::Docente']]],
+  ['setgiornisettimana_12',['setGiorniSettimana',['../classprenotazioneaule16_1_1model_1_1_prenotazione.html#a3b490b0e1156197fd55afdaf69514429',1,'prenotazioneaule16::model::Prenotazione']]],
+  ['setidserie_13',['setIdSerie',['../classprenotazioneaule16_1_1model_1_1_prenotazione.html#ab137da1b639c285f5d12b6c3707c0dc9',1,'prenotazioneaule16::model::Prenotazione']]],
+  ['setnome_14',['setNome',['../classprenotazioneaule16_1_1model_1_1_aula.html#adaad7c96685db77b0e55955463371178',1,'prenotazioneaule16.model.Aula.setNome()'],['../classprenotazioneaule16_1_1model_1_1_docente.html#af616df2c90e443f73100052f2fcac29d',1,'prenotazioneaule16.model.Docente.setNome()']]],
+  ['setorafine_15',['setOraFine',['../classprenotazioneaule16_1_1model_1_1_prenotazione.html#a4a94ee182bc3cb1daac61499d6650bac',1,'prenotazioneaule16::model::Prenotazione']]],
+  ['setorainizio_16',['setOraInizio',['../classprenotazioneaule16_1_1model_1_1_prenotazione.html#adc801ea0138e7ce6fcd4df12b9c72b2e',1,'prenotazioneaule16::model::Prenotazione']]],
+  ['setpiano_17',['setPiano',['../classprenotazioneaule16_1_1model_1_1_aula.html#afc9482bef0dad1418b6f19545b3b74a3',1,'prenotazioneaule16::model::Aula']]],
+  ['setpostazionihardware_18',['setPostazioniHardware',['../classprenotazioneaule16_1_1model_1_1_aula.html#aa71762713cb1e12da6fa982e9afd91ff',1,'prenotazioneaule16::model::Aula']]],
+  ['settipoattivita_19',['setTipoAttivita',['../classprenotazioneaule16_1_1model_1_1_prenotazione.html#a95bc893d725191295816578463fa1e89',1,'prenotazioneaule16::model::Prenotazione']]],
+  ['sisovrapponea_20',['siSovrapponeA',['../classprenotazioneaule16_1_1model_1_1_prenotazione.html#a6ebb1e6fd4f87fe591b315cbe69a9351',1,'prenotazioneaule16::model::Prenotazione']]],
+  ['sistemaprenotazioni_21',['SistemaPrenotazioni',['../classprenotazioneaule16_1_1service_1_1_sistema_prenotazioni.html#a4914cc9b0a4c547b37b376272b6609b7',1,'prenotazioneaule16::service::SistemaPrenotazioni']]],
+  ['soddisfarequisiti_22',['soddisfaRequisiti',['../classprenotazioneaule16_1_1model_1_1_aula.html#af520defa96048caaadd677efebdcce4f',1,'prenotazioneaule16::model::Aula']]],
+  ['start_23',['start',['../classprenotazioneaule16_1_1controller_1_1_app.html#aff57e41414bc89a7fc3504c36bc75095',1,'prenotazioneaule16::controller::App']]]
+];
