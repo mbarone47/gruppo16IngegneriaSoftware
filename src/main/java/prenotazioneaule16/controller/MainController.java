@@ -1,0 +1,36 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+/**
+ * @file MainController.java
+ * @brief Specifica del controller principale della finestra a tre schede.
+ * @author Gruppo 16
+ */
+package prenotazioneaule16.controller;
+
+import prenotazioneaule16.service.SistemaPrenotazioni;
+
+/**
+ * @brief Gestisce la finestra principale (MainView.fxml) e coordina l'aggiornamento dei controller figli.
+ * @author Gruppo 16
+ */
+public class MainController {
+
+    /**
+     * @brief Inietta la facciata applicativa nel controller principale e nei controller delle tre schede.
+     * @param[in] sistema Facciata applicativa condivisa.
+     * @pre sistema != null
+     * @post I controller figli sono inizializzati e le viste risultano sincronizzate con l'archivio.
+     */
+    public void init(SistemaPrenotazioni sistema) {
+    }
+
+    /**
+     * @brief Aggiorna contemporaneamente le tabelle e i selettori di tutte e tre le schede operative.
+     * @post Le viste di Aule, Docenti e Prenotazioni riflettono lo stato corrente di SistemaPrenotazioni.
+     */
+    public void aggiornaTutteLeViste() {
+    }
+}
