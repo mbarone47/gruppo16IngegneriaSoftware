@@ -58,7 +58,7 @@ public class ArchivioDati {
     }
      /**
      * @brief Restituisce la lista delle aule censite.
-     * @return Copia della lista delle aule.
+     * @return Copia difensiva della lista delle aule.
      */
     
     public List<Aula> getAule() {
@@ -66,17 +66,23 @@ public class ArchivioDati {
     }
 /**
      * @brief Restituisce la lista dei docenti censiti.
-     * @return Copia della lista dei docenti.
+     * @return Copia difensiva della lista dei docenti.
      */
     public List<Docente> getDocenti() {
-       return new ArrayList<>(docenti);
+       if (this.docenti == null) {
+            return new ArrayList<>();
+        }
+        return new ArrayList<>(this.docenti);
     }
 /**
      * @brief Restituisce la lista delle prenotazioni registrate.
-     * @return Copia della lista delle prenotazioni.
+     * @return Copia difensiva della lista delle prenotazioni.
      */
     public List<Prenotazione> getPrenotazioni() {
-       return new ArrayList<>(prenotazioni);
+       if (this.prenotazioni == null) {
+            return new ArrayList<>();
+        }
+        return new ArrayList<>(this.prenotazioni);
     }
     
     /**
