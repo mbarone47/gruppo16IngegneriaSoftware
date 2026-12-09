@@ -12,7 +12,7 @@
  * @author Gruppo 16
  */
 package prenotazioneaule16.model;
-
+import java.util.Objects;
 import prenotazioneaule16.exception.ValidazioneException;
 
 /**
@@ -24,7 +24,13 @@ import prenotazioneaule16.exception.ValidazioneException;
  * @invariant getCapienza() > 0
  */
 public class Aula implements Comparable<Aula> {
-
+    private final String codice;
+    private String nome;
+    private String edificio;
+    private int piano;
+    private int capienza;
+    private boolean elettrificata;
+    private boolean postazioniHardware;
     /**
      * @brief Costruisce una nuova Aula verificando le invarianti di dominio.
      * @param[in] codice Codice identificativo univoco e immutabile dell'aula.
@@ -40,6 +46,26 @@ public class Aula implements Comparable<Aula> {
      */
     public Aula(String codice, String nome, String edificio, int piano, int capienza,
                 boolean elettrificata, boolean postazioniHardware) throws ValidazioneException {
+         if (codice == null || codice.trim().isEmpty()) {
+            throw new ValidazioneException("Il codice dell'aula non può essere nullo o vuoto.");
+        }
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new ValidazioneException("Il nome dell'aula non può essere nullo o vuoto.");
+        }
+        if (edificio == null || edificio.trim().isEmpty()) {
+            throw new ValidazioneException("L'edificio dell'aula non può essere nullo o vuoto.");
+        }
+        if (capienza <= 0) {
+            throw new ValidazioneException("La capienza dell'aula deve essere maggiore di zero.");
+        }
+        
+        this.codice = codice.trim();
+        this.nome = nome.trim();
+        this.edificio = edificio.trim();
+        this.piano = piano;
+        this.capienza = capienza;
+        this.elettrificata = elettrificata;
+        this.postazioniHardware = postazioniHardware;
     }
 
     /**
@@ -52,7 +78,16 @@ public class Aula implements Comparable<Aula> {
      * @post result == (getCapienza() >= capienzaMin && (!richiedeElettr || isElettrificata()) && (!richiedeHw || isPostazioniHardware()))
      */
     public boolean soddisfaRequisiti(int capienzaMin, boolean richiedeElettr, boolean richiedeHw) {
-        return false;
+        if (this.capienza < capienzaMin) {
+            return false;
+        }
+        if (richiedeElettr && !this.elettrificata) {
+            return false;
+        }
+        if (richiedeHw && !this.postazioniHardware) {
+            return false;
+        }
+        return true;
     }
 
     /**
@@ -60,7 +95,7 @@ public class Aula implements Comparable<Aula> {
      * @return Codice dell'aula.
      */
     public String getCodice() {
-        return null;
+        return codice;
     }
 
     /**
@@ -68,7 +103,7 @@ public class Aula implements Comparable<Aula> {
      * @return Nome dell'aula.
      */
     public String getNome() {
-        return null;
+        return nome;
     }
 
     /**
@@ -76,7 +111,7 @@ public class Aula implements Comparable<Aula> {
      * @return Edificio dell'aula.
      */
     public String getEdificio() {
-        return null;
+        return edificio;
     }
 
     /**
@@ -84,7 +119,7 @@ public class Aula implements Comparable<Aula> {
      * @return Piano dell'aula.
      */
     public int getPiano() {
-        return 0;
+        return piano;
     }
 
     /**
@@ -92,7 +127,7 @@ public class Aula implements Comparable<Aula> {
      * @return Numero di posti dell'aula.
      */
     public int getCapienza() {
-        return 0;
+        return capienza;
     }
 
     /**
@@ -100,7 +135,7 @@ public class Aula implements Comparable<Aula> {
      * @return true se elettrificata, false altrimenti.
      */
     public boolean isElettrificata() {
-        return false;
+        return elettrificata;
     }
 
     /**
@@ -108,7 +143,7 @@ public class Aula implements Comparable<Aula> {
      * @return true se dotata di postazioni hardware, false altrimenti.
      */
     public boolean isPostazioniHardware() {
-        return false;
+        return postazioniHardware;
     }
 
     /**
@@ -119,6 +154,10 @@ public class Aula implements Comparable<Aula> {
      * @post getNome().equals(nome.trim())
      */
     public void setNome(String nome) throws ValidazioneException {
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new ValidazioneException("Il nome dell'aula non può essere nullo o vuoto.");
+        }
+        this.nome = nome.trim();
     }
 
     /**
@@ -129,6 +168,10 @@ public class Aula implements Comparable<Aula> {
      * @post getEdificio().equals(edificio.trim())
      */
     public void setEdificio(String edificio) throws ValidazioneException {
+        if (edificio == null || edificio.trim().isEmpty()) {
+            throw new ValidazioneException("L'edificio dell'aula non può essere nullo o vuoto.");
+        }
+        this.edificio = edificio.trim();
     }
 
     /**
@@ -137,6 +180,7 @@ public class Aula implements Comparable<Aula> {
      * @post getPiano() == piano
      */
     public void setPiano(int piano) {
+        this.piano = piano;
     }
 
     /**
@@ -147,7 +191,12 @@ public class Aula implements Comparable<Aula> {
      * @post getCapienza() == capienza
      */
     public void setCapienza(int capienza) throws ValidazioneException {
+        if (capienza <= 0) {
+            throw new ValidazioneException("La capienza dell'aula deve essere maggiore di zero.");
+        }
+        this.capienza = capienza;
     }
+    
 
     /**
      * @brief Aggiorna la disponibilità di prese elettriche.
@@ -155,6 +204,7 @@ public class Aula implements Comparable<Aula> {
      * @post isElettrificata() == elettrificata
      */
     public void setElettrificata(boolean elettrificata) {
+        this.elettrificata = elettrificata;
     }
 
     /**
@@ -163,6 +213,7 @@ public class Aula implements Comparable<Aula> {
      * @post isPostazioniHardware() == postazioniHardware
      */
     public void setPostazioniHardware(boolean postazioniHardware) {
+        this.postazioniHardware = postazioniHardware;
     }
 
     /**
@@ -174,7 +225,13 @@ public class Aula implements Comparable<Aula> {
      */
     @Override
     public int compareTo(Aula altra) {
-        return 0;
+       if (altra == null) {
+            throw new NullPointerException("L'aula da confrontare non può essere null.");
+        }
+        if (this.capienza != altra.capienza) {
+            return Integer.compare(this.capienza, altra.capienza);
+        }
+        return this.codice.compareToIgnoreCase(altra.codice);
     }
 
     /**
@@ -184,7 +241,20 @@ public class Aula implements Comparable<Aula> {
      */
     @Override
     public boolean equals(Object o) {
-        return false;
+       if (this == o) {
+            return true;
+        }
+        if (o == null) {
+            return false;
+        }
+        if (getClass() != o.getClass()) {
+            return false;
+        }
+        final Aula other = (Aula) o;
+        if (this.codice == null) {
+            return other.codice == null;
+        }
+        return this.codice.equalsIgnoreCase(other.codice);
     }
 
     /**
@@ -193,6 +263,14 @@ public class Aula implements Comparable<Aula> {
      */
     @Override
     public int hashCode() {
-        return 0;
+        int hash = 7;
+        hash = 53 * hash + (this.codice != null ? this.codice.toLowerCase().hashCode() : 0);
+        return hash;
     }
+    
+    @Override
+    public String toString() {
+        return codice + " - " + nome + " (" + edificio + ", piano " + piano + ", " + capienza + " posti)";
+    }
+    
 }
