@@ -37,7 +37,7 @@ public final class EsitoPrenotazione {
      * @post Crea un'istanza immutabile con i valori specificati.
      */
     public EsitoPrenotazione(StatoEsito stato, List<Prenotazione> prenotazioniProposte, List<LocalDate> dateConflitto, String messaggio) {
-                this.stato = Objects.requireNonNull(stato, "Lo stato dell'esito non può essere nullo.");
+        this.stato = Objects.requireNonNull(stato, "Lo stato dell'esito non può essere nullo.");
         if (messaggio == null || messaggio.trim().isEmpty()) {
             throw new IllegalArgumentException("Il messaggio dell'esito è obbligatorio e non può essere vuoto.");
         }
