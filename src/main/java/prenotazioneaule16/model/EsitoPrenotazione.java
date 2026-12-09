@@ -73,6 +73,10 @@ public final class EsitoPrenotazione {
         return this.stato == StatoEsito.OK || this.stato == StatoEsito.ALTERNATIVA_PROPOSTA;
     }
     
+    /**
+     * @brief Restituisce una rappresentazione testuale sintetica dell'esito.
+     * @return Stringa contenente stato, numero di proposte e messaggio.
+     */
     @Override
     public String toString() {
         return "EsitoPrenotazione{" + "stato=" + stato + ", proposte=" + prenotazioniProposte.size() + ", conflitti=" + dateConflitto.size() + ", messaggio='" + messaggio + '\'' + '}';

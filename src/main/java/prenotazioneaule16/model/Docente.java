@@ -149,6 +149,10 @@ public class Docente implements Comparable<Docente> {
          return Objects.hash(this.emailIstituzionale.toLowerCase(Locale.ROOT));
     }
     
+    /**
+     * @brief Restituisce una descrizione testuale sintetica della prenotazione.
+     * @return Stringa con data, fascia oraria, denominazione, aula e docente.
+     */
     @Override
     public String toString() {
         return cognome + " " + nome + " (" + emailIstituzionale + ")";
