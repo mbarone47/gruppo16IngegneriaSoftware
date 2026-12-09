@@ -267,7 +267,10 @@ public class Aula implements Comparable<Aula> {
         hash = 53 * hash + (this.codice != null ? this.codice.toLowerCase().hashCode() : 0);
         return hash;
     }
-    
+    /**
+     * @brief Restituisce una rappresentazione testuale sintetica dell'aula.
+     * @return Stringa contenente codice, nome, edificio, piano e capienza dell'aula.
+     */
     @Override
     public String toString() {
         return codice + " - " + nome + " (" + edificio + ", piano " + piano + ", " + capienza + " posti)";
