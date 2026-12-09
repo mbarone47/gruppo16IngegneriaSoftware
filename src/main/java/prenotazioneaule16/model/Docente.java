@@ -11,6 +11,9 @@
 package prenotazioneaule16.model;
 
 import prenotazioneaule16.exception.ValidazioneException;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.regex.Pattern;
 
 /**
  * @brief Rappresenta un docente universitario responsabile di attività didattiche.
@@ -20,7 +23,11 @@ import prenotazioneaule16.exception.ValidazioneException;
  * @invariant getCognome() != null && !getCognome().trim().isEmpty()
  */
 public class Docente implements Comparable<Docente> {
+        private static final Pattern PATTERN_EMAIL = Pattern.compile("^[^\\s@]+@[^\\s@.]+(\\.[^\\s@.]+)*$");
 
+    private String emailIstituzionale;
+    private String nome;
+    private String cognome;
     /**
      * @brief Costruisce un nuovo Docente verificando le invarianti di dominio.
      * @param[in] emailIstituzionale Indirizzo e-mail istituzionale nel formato utente@dominio.
@@ -31,6 +38,9 @@ public class Docente implements Comparable<Docente> {
      * @post Inizializza il docente mantenendo le invarianti.
      */
     public Docente(String emailIstituzionale, String nome, String cognome) throws ValidazioneException {
+        this.emailIstituzionale=validaEmail(emailIstituzionale);
+        this.nome=validaCampoTestuale(nome,  "Il nome del docente è obbligatorio e non può essere vuoto.");
+        this.cognome = validaCampoTestuale(cognome, "Il cognome del docente è obbligatorio e non può essere vuoto.");
     }
 
     /**
@@ -38,7 +48,7 @@ public class Docente implements Comparable<Docente> {
      * @return E-mail istituzionale.
      */
     public String getEmailIstituzionale() {
-        return null;
+        return emailIstituzionale;
     }
 
     /**
@@ -46,7 +56,7 @@ public class Docente implements Comparable<Docente> {
      * @return Nome del docente.
      */
     public String getNome() {
-        return null;
+        return nome;
     }
 
     /**
@@ -54,7 +64,7 @@ public class Docente implements Comparable<Docente> {
      * @return Cognome del docente.
      */
     public String getCognome() {
-        return null;
+        return cognome;
     }
 
     /**
@@ -65,6 +75,7 @@ public class Docente implements Comparable<Docente> {
      * @post getNome().equals(nome.trim())
      */
     public void setNome(String nome) throws ValidazioneException {
+        this.nome = validaCampoTestuale(nome, "Il nome del docente è obbligatorio e non può essere vuoto.");
     }
 
     /**
@@ -75,6 +86,7 @@ public class Docente implements Comparable<Docente> {
      * @post getCognome().equals(cognome.trim())
      */
     public void setCognome(String cognome) throws ValidazioneException {
+         this.cognome = validaCampoTestuale(cognome, "Il cognome del docente è obbligatorio e non può essere vuoto.");
     }
 
     /**
@@ -85,6 +97,7 @@ public class Docente implements Comparable<Docente> {
      * @post getEmailIstituzionale().equals(email.trim())
      */
     public void setEmailIstituzionale(String email) throws ValidazioneException {
+        this.emailIstituzionale = validaEmail(emailIstituzionale);
     }
 
     /**
@@ -96,7 +109,17 @@ public class Docente implements Comparable<Docente> {
      */
     @Override
     public int compareTo(Docente altro) {
-        return 0;
+        Objects.requireNonNull(altro, "Il docente da confrontare non può essere nullo.");
+        int cmpCognome = this.cognome.compareToIgnoreCase(altro.cognome);
+        if (cmpCognome != 0) {
+            return cmpCognome;
+        }
+        int cmpNome = this.nome.compareToIgnoreCase(altro.nome);
+        if (cmpNome != 0) {
+            return cmpNome;
+        }
+        return this.emailIstituzionale.compareToIgnoreCase(altro.emailIstituzionale);
+    
     }
 
     /**
@@ -106,7 +129,15 @@ public class Docente implements Comparable<Docente> {
      */
     @Override
     public boolean equals(Object o) {
-        return false;
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Docente)) {
+            return false;
+        }
+        Docente docente = (Docente) o;
+        return this.emailIstituzionale.equalsIgnoreCase(docente.emailIstituzionale);
+   
     }
 
     /**
@@ -115,6 +146,30 @@ public class Docente implements Comparable<Docente> {
      */
     @Override
     public int hashCode() {
-        return 0;
+         return Objects.hash(this.emailIstituzionale.toLowerCase(Locale.ROOT));
+    }
+    
+    @Override
+    public String toString() {
+        return cognome + " " + nome + " (" + emailIstituzionale + ")";
+    }
+    
+    private static String validaEmail(String email) throws ValidazioneException {
+        if (email == null || email.trim().isEmpty()) {
+            throw new ValidazioneException("L'e-mail istituzionale del docente è obbligatoria e non può essere vuota.");
+        }
+        String pulita = email.trim();
+        if (!PATTERN_EMAIL.matcher(pulita).matches()) {
+            throw new ValidazioneException(
+                    "Formato e-mail istituzionale non valido (atteso: utente@dominio): " + pulita);
+        }
+        return pulita;
+    }
+
+    private static String validaCampoTestuale(String valore, String messaggioErrore) throws ValidazioneException {
+        if (valore == null || valore.trim().isEmpty()) {
+            throw new ValidazioneException(messaggioErrore);
+        }
+        return valore.trim();
     }
 }
