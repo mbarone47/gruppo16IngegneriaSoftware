@@ -12,6 +12,9 @@ package prenotazioneaule16.model;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Objects;
 
 /**
  * @brief Rappresenta l'esito della valutazione preventiva di una prenotazione (senza modificare l'archivio).
@@ -19,8 +22,11 @@ import java.util.List;
  * @invariant getStato() != null
  * @invariant getMessaggio() != null && !getMessaggio().trim().isEmpty()
  */
-public class EsitoPrenotazione {
-
+public final class EsitoPrenotazione {
+    private final StatoEsito stato;
+    private final List<Prenotazione> prenotazioniProposte;
+    private final List<LocalDate> dateConflitto;
+    private final String messaggio;
     /**
      * @brief Costruisce un oggetto immutabile EsitoPrenotazione.
      * @param[in] stato Stato dell'esito della verifica.
@@ -30,24 +36,32 @@ public class EsitoPrenotazione {
      * @pre stato != null && messaggio != null && !messaggio.trim().isEmpty()
      * @post Crea un'istanza immutabile con i valori specificati.
      */
-    public EsitoPrenotazione(StatoEsito stato, List<Prenotazione> prenotazioniProposte,
-                             List<LocalDate> dateConflitto, String messaggio) {
+    public EsitoPrenotazione(StatoEsito stato, List<Prenotazione> prenotazioniProposte, List<LocalDate> dateConflitto, String messaggio) {
+        this.stato = Objects.requireNonNull(stato, "Lo stato dell'esito non può essere nullo.");
+        if (messaggio == null || messaggio.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il messaggio dell'esito è obbligatorio e non può essere vuoto.");
+        }
+        this.messaggio = messaggio.trim();
+
+        this.prenotazioniProposte = (prenotazioniProposte == null) ? Collections.<Prenotazione>emptyList(): Collections.unmodifiableList(new ArrayList<Prenotazione>(prenotazioniProposte));
+
+        this.dateConflitto = (dateConflitto == null) ? Collections.<LocalDate>emptyList() : Collections.unmodifiableList(new ArrayList<LocalDate>(dateConflitto));
     }
 
     public StatoEsito getStato() {
-        return null;
+        return stato;
     }
 
     public List<Prenotazione> getPrenotazioniProposte() {
-        return null;
+        return prenotazioniProposte;
     }
 
     public List<LocalDate> getDateConflitto() {
-        return null;
+        return dateConflitto;
     }
 
     public String getMessaggio() {
-        return null;
+        return messaggio;
     }
 
     /**
@@ -56,6 +70,11 @@ public class EsitoPrenotazione {
      * @post result == (getStato() == StatoEsito.OK || getStato() == StatoEsito.ALTERNATIVA_PROPOSTA)
      */
     public boolean isConfermabile() {
-        return false;
+        return this.stato == StatoEsito.OK || this.stato == StatoEsito.ALTERNATIVA_PROPOSTA;
+    }
+    
+    @Override
+    public String toString() {
+        return "EsitoPrenotazione{" + "stato=" + stato + ", proposte=" + prenotazioniProposte.size() + ", conflitti=" + dateConflitto.size() + ", messaggio='" + messaggio + '\'' + '}';
     }
 }
