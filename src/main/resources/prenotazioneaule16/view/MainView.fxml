@@ -1,11 +1,222 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1">
-    
-</AnchorPane>
+<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1000.0" tabClosingPolicy="UNAVAILABLE" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26">
+  <tabs>
+    <Tab closable="false" text="Gestione Aule">
+         <content>
+            <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+               <children>
+                  <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <Label text="Codice" />
+                        <TextField prefWidth="100.0" />
+                        <Label text="Nome" />
+                        <TextField prefWidth="120.0" />
+                        <Label text="Capienza min" />
+                        <TextField prefWidth="60.0" />
+                        <CheckBox mnemonicParsing="false" text="Elettrificata" />
+                        <CheckBox mnemonicParsing="false" text="Pos. Hardware" />
+                        <Region prefHeight="100.0" prefWidth="77.0" HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" prefWidth="60.0" text="Cerca" />
+                        <Button mnemonicParsing="false" prefWidth="100.0" text="Azzera filtri" />
+                     </children>
+                  </HBox>
+                  <TableView prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn prefWidth="75.0" text="Codice" />
+                        <TableColumn prefWidth="75.0" text="Nome" />
+                        <TableColumn prefWidth="75.0" text="Edificio" />
+                        <TableColumn prefWidth="75.0" text="Piano" />
+                      <TableColumn prefWidth="75.0" text="Capienza" />
+                      <TableColumn prefWidth="75.0" text="Elettrificata" />
+                        <TableColumn prefWidth="75.0" text="Pos. Hardware" />
+                    </columns>
+                     <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                     </columnResizePolicy>
+                  </TableView>
+                  <HBox alignment="CENTER_LEFT" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <Button mnemonicParsing="false" text="Nuova Aula" />
+                        <Button mnemonicParsing="false" text="Modifica" />
+                        <Button mnemonicParsing="false" text="Elimina" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </content>
+    </Tab>
+    <Tab closable="false" text="Gestione Docenti">
+         <content>
+            <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="1000.0">
+                     <children>
+                        <TextField promptText=" Cognome o E-mail istituzionale" HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" prefWidth="80.0" text="Cerca">
+                           <HBox.margin>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Button mnemonicParsing="false" prefWidth="80.0" text="Azzera" />
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </HBox>
+                  <TableView prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+                    <columns>
+                      <TableColumn prefWidth="75.0" text="Cognome" />
+                      <TableColumn prefWidth="75.0" text="Nome" />
+                        <TableColumn prefWidth="75.0" text="E-mail istituzionale" />
+                    </columns>
+                     <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                     </columnResizePolicy>
+                  </TableView>
+                  <HBox alignment="CENTER_LEFT" prefHeight="49.0" prefWidth="1000.0">
+                     <children>
+                        <Button mnemonicParsing="false" text="Aggiungi Docente">
+                           <HBox.margin>
+                              <Insets left="10.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Button mnemonicParsing="false" text="Modifica">
+                           <HBox.margin>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Button mnemonicParsing="false" text="Elimina" />
+                     </children>
+                  </HBox>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </VBox>
+         </content>
+    </Tab>
+      <Tab closable="false" text="Gestione Prenotazioni">
+         <content>
+            <VBox prefHeight="200.0" prefWidth="100.0">
+               <children>
+                  <TitledPane animated="false" collapsible="false" text="Cerca Aule Disponibili" VBox.vgrow="ALWAYS">
+                     <content>
+                        <HBox alignment="CENTER_LEFT" prefHeight="87.0" prefWidth="998.0" spacing="12.0">
+                           <padding>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </padding>
+                           <children>
+                              <VBox prefHeight="200.0" prefWidth="100.0" spacing="4.0">
+                                 <children>
+                                    <Label text="Data" />
+                                    <DatePicker prefWidth="130.0" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="200.0" prefWidth="100.0" spacing="4.0">
+                                 <children>
+                                    <Label text="Ora Inizio" />
+                                    <Spinner prefWidth="90.0" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="200.0" prefWidth="100.0" spacing="4.0">
+                                 <children>
+                                    <Label text="Ora Fine" />
+                                    <Spinner prefWidth="90.0" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="200.0" prefWidth="100.0" spacing="4.0">
+                                 <children>
+                                    <Label text="Capienza min" />
+                                    <Spinner prefWidth="80.0" />
+                                 </children>
+                              </VBox>
+                              <CheckBox mnemonicParsing="false" text="Elettrificata" />
+                              <CheckBox mnemonicParsing="false" text="Pos. Hardware" />
+                              <VBox prefHeight="68.0" prefWidth="129.0" spacing="6.0">
+                                 <children>
+                                    <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Cerca Disponibili" />
+                                    <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Ripristina" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </content>
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </VBox.margin>
+                  </TitledPane>
+                  <TitledPane animated="false" collapsible="false" prefHeight="387.0" prefWidth="980.0" text="Agenda Prenotazioni" VBox.vgrow="ALWAYS">
+                     <content>
+                        <VBox prefHeight="200.0" prefWidth="100.0" spacing="12.0">
+                           <padding>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </padding>
+                           <children>
+                              <HBox alignment="CENTER_LEFT" prefWidth="200.0" spacing="10.0">
+                                 <children>
+                                    <Label text="Aula" />
+                                    <ComboBox prefWidth="160.0" />
+                                    <Label text="Docente" />
+                                    <ComboBox prefWidth="180.0" />
+                                    <Region prefHeight="68.0" prefWidth="186.0" HBox.hgrow="ALWAYS" />
+                                    <Button mnemonicParsing="false" text="Azzera filtri" />
+                                 </children>
+                              </HBox>
+                              <TableView prefHeight="218.0" prefWidth="958.0" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn prefWidth="75.0" text="Data" />
+                                    <TableColumn prefWidth="75.0" text="Orario" />
+                                    <TableColumn prefWidth="75.0" text="Aula" />
+                                    <TableColumn prefWidth="75.0" text="Docente" />
+                                    <TableColumn prefWidth="75.0" text="Tipo" />
+                                  <TableColumn prefWidth="75.0" text="Denominazione" />
+                                  <TableColumn prefWidth="75.0" text="Serie" />
+                                </columns>
+                                 <columnResizePolicy>
+                                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                 </columnResizePolicy>
+                              </TableView>
+                           </children>
+                        </VBox>
+                     </content>
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="5.0" />
+                     </VBox.margin>
+                  </TitledPane>
+                  <HBox alignment="CENTER_RIGHT" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <Button mnemonicParsing="false" text="Nuova Prenotazione" />
+                        <Button mnemonicParsing="false" text="Elimina Singola" />
+                        <Button mnemonicParsing="false" text="Elimina Serie Futura" />
+                     </children>
+                     <padding>
+                        <Insets right="10.0" />
+                     </padding>
+                  </HBox>
+               </children>
+            </VBox>
+         </content>
+      </Tab>
+  </tabs>
+</TabPane>
