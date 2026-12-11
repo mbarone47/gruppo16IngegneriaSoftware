@@ -20,6 +20,7 @@ import prenotazioneaule16.exception.ArchivioIOException;
 import prenotazioneaule16.exception.DuplicatoException;
 import prenotazioneaule16.exception.ElementoNonTrovatoException;
 import prenotazioneaule16.exception.ValidazioneException;
+import prenotazioneaule16.model.ArchivioDati;
 import prenotazioneaule16.model.Aula;
 import prenotazioneaule16.model.Docente;
 import prenotazioneaule16.model.EsitoPrenotazione;
@@ -33,7 +34,10 @@ import prenotazioneaule16.persistence.ArchivioRepository;
  * @invariant repository != null && gestoreAule != null && gestoreDocenti != null && gestorePrenotazioni != null
  */
 public class SistemaPrenotazioni {
-
+    private final GestoreAule gestoreAule;
+    private final GestoreDocenti gestoreDocenti;
+    private final GestorePrenotazioni gestorePrenotazioni;
+    private final ArchivioRepository repository;
     /**
      * @brief Costruisce la facciata applicativa iniettando l'astrazione di persistenza.
      * @param[in] repository Implementazione di ArchivioRepository da utilizzare per il salvataggio e caricamento.
@@ -41,6 +45,13 @@ public class SistemaPrenotazioni {
      * @post Inizializza la facciata e i tre gestori applicativi.
      */
     public SistemaPrenotazioni(ArchivioRepository repository) {
+        if (repository == null) {
+            throw new IllegalArgumentException("Il repository non può essere null.");
+        }
+        this.repository = repository;
+        this.gestoreAule = new GestoreAule();
+        this.gestoreDocenti = new GestoreDocenti();
+        this.gestorePrenotazioni = new GestorePrenotazioni();
     }
 
     /**
@@ -49,6 +60,10 @@ public class SistemaPrenotazioni {
      * @post I gestori di aule, docenti e prenotazioni sono popolati con i dati caricati.
      */
     public void caricaArchivio() throws ArchivioIOException {
+        ArchivioDati archivio = this.repository.carica();
+        this.gestoreAule.inizializza(archivio.getAule());
+        this.gestoreDocenti.inizializza(archivio.getDocenti());
+        this.gestorePrenotazioni.inizializza(archivio.getPrenotazioni());
     }
 
     /**
@@ -57,6 +72,16 @@ public class SistemaPrenotazioni {
      * @post Lo stato corrente dell'archivio è persistito.
      */
     public void salvaArchivio() throws ArchivioIOException {
+        try {
+            ArchivioDati archivio = new ArchivioDati(
+                    this.gestoreAule.getTutteAule(),
+                    this.gestoreDocenti.getDocentiOrdinati(),
+                    this.gestorePrenotazioni.getPrenotazioniOrdinate()
+            );
+            this.repository.salva(archivio);
+        } catch (ValidazioneException e) {
+            throw new ArchivioIOException("Errore interno nella preparazione dei dati da salvare.", e);
+        }
     }
 
     /**
@@ -68,6 +93,8 @@ public class SistemaPrenotazioni {
      * @post Le prenotazioni sono registrate in memoria e salvate su persistenza.
      */
     public void confermaPrenotazioni(List<Prenotazione> nuove) throws ValidazioneException, ArchivioIOException {
+        this.gestorePrenotazioni.registraPrenotazioni(nuove);
+        salvaArchivio();
     }
 
     /**
@@ -80,9 +107,17 @@ public class SistemaPrenotazioni {
      * @pre codice != null && !codice.trim().isEmpty()
      * @post L'aula e le relative prenotazioni sono rimosse e l'archivio è salvato.
      */
-    public int cancellaAula(String codice)
-            throws ValidazioneException, ElementoNonTrovatoException, ArchivioIOException {
-        return 0;
+    public int cancellaAula(String codice) throws ValidazioneException, ElementoNonTrovatoException, ArchivioIOException {
+        if (codice == null || codice.trim().isEmpty()) {
+            throw new ValidazioneException("Il codice dell'aula da eliminare non può essere vuoto.");
+        }
+        if (!this.gestoreAule.cercaPerCodice(codice).isPresent()) {
+            throw new ElementoNonTrovatoException("Nessuna aula trovata con codice '" + codice + "'.");
+        }
+        int rimosse = this.gestorePrenotazioni.rimuoviCollegateAula(codice);
+        this.gestoreAule.rimuoviAula(codice);
+        salvaArchivio();
+        return rimosse;
     }
 
     /**
@@ -95,9 +130,17 @@ public class SistemaPrenotazioni {
      * @pre email != null && !email.trim().isEmpty()
      * @post Il docente e le relative prenotazioni sono rimossi e l'archivio è salvato.
      */
-    public int cancellaDocente(String email)
-            throws ValidazioneException, ElementoNonTrovatoException, ArchivioIOException {
-        return 0;
+    public int cancellaDocente(String email) throws ValidazioneException, ElementoNonTrovatoException, ArchivioIOException {
+      if (email == null || email.trim().isEmpty()) {
+            throw new ValidazioneException("L'e-mail del docente da eliminare non può essere vuota.");
+        }
+        if (!this.gestoreDocenti.cercaPerEmail(email).isPresent()) {
+            throw new ElementoNonTrovatoException("Nessun docente trovato con e-mail '" + email + "'.");
+        }
+        int rimosse = this.gestorePrenotazioni.rimuoviCollegateDocente(email);
+        this.gestoreDocenti.rimuoviDocente(email);
+        salvaArchivio();
+        return rimosse;
     }
 
     /**
@@ -107,7 +150,7 @@ public class SistemaPrenotazioni {
      * @post result >= 0
      */
     public int contaPrenotazioniCollegateAula(String codice) {
-        return 0;
+        return this.gestorePrenotazioni.contaCollegateAula(codice);
     }
 
     /**
@@ -117,7 +160,7 @@ public class SistemaPrenotazioni {
      * @post result >= 0
      */
     public int contaPrenotazioniCollegateDocente(String email) {
-        return 0;
+        return this.gestorePrenotazioni.contaCollegateDocente(email);
     }
 
     /**
@@ -128,6 +171,8 @@ public class SistemaPrenotazioni {
      * @throws ArchivioIOException Se il salvataggio fallisce.
      */
     public void inserisciAula(Aula aula) throws ValidazioneException, DuplicatoException, ArchivioIOException {
+        this.gestoreAule.inserisciAula(aula);
+        salvaArchivio();
     }
 
     /**
@@ -137,8 +182,9 @@ public class SistemaPrenotazioni {
      * @throws ElementoNonTrovatoException Se l'aula non esiste.
      * @throws ArchivioIOException Se il salvataggio fallisce.
      */
-    public void modificaAula(Aula aulaAggiornata)
-            throws ValidazioneException, ElementoNonTrovatoException, ArchivioIOException {
+    public void modificaAula(Aula aulaAggiornata) throws ValidazioneException, ElementoNonTrovatoException, ArchivioIOException {
+        this.gestoreAule.modificaAula(aulaAggiornata);
+        salvaArchivio();
     }
 
     /**
@@ -146,7 +192,7 @@ public class SistemaPrenotazioni {
      * @return Lista ordinata delle aule.
      */
     public List<Aula> getTutteAule() {
-        return null;
+       return this.gestoreAule.getTutteAule();
     }
 
     /**
@@ -155,7 +201,7 @@ public class SistemaPrenotazioni {
      * @return Optional con l'aula trovata o vuoto.
      */
     public Optional<Aula> cercaAulaPerCodice(String codice) {
-        return Optional.empty();
+        return this.gestoreAule.cercaPerCodice(codice);
     }
 
     /**
@@ -167,9 +213,8 @@ public class SistemaPrenotazioni {
      * @param[in] postazioniHw Filtro postazioni hardware (opzionale).
      * @return Lista ordinata delle aule corrispondenti.
      */
-    public List<Aula> cercaAule(String codice, String nome, Integer capienzaMin,
-                                Boolean elettrificata, Boolean postazioniHw) {
-        return null;
+    public List<Aula> cercaAule(String codice, String nome, Integer capienzaMin, Boolean elettrificata, Boolean postazioniHw) {
+        return this.gestoreAule.cercaAule(codice, nome, capienzaMin, elettrificata, postazioniHw);
     }
 
     /**
@@ -179,9 +224,11 @@ public class SistemaPrenotazioni {
      * @throws DuplicatoException Se l'e-mail esiste già.
      * @throws ArchivioIOException Se il salvataggio fallisce.
      */
-    public void inserisciDocente(Docente docente)
-            throws ValidazioneException, DuplicatoException, ArchivioIOException {
+    public void inserisciDocente(Docente docente) throws ValidazioneException, DuplicatoException, ArchivioIOException {
+        this.gestoreDocenti.inserisciDocente(docente);
+        salvaArchivio();
     }
+    
 
     /**
      * @brief Modifica un docente esistente, aggiorna eventuali riferimenti e salva l'archivio.
@@ -192,8 +239,9 @@ public class SistemaPrenotazioni {
      * @throws DuplicatoException Se la nuova e-mail è già in uso.
      * @throws ArchivioIOException Se il salvataggio fallisce.
      */
-    public void modificaDocente(String emailOriginale, Docente docenteAggiornato)
-            throws ValidazioneException, ElementoNonTrovatoException, DuplicatoException, ArchivioIOException {
+    public void modificaDocente(String emailOriginale, Docente docenteAggiornato) throws ValidazioneException, ElementoNonTrovatoException, DuplicatoException, ArchivioIOException {
+        this.gestoreDocenti.modificaDocente(emailOriginale, docenteAggiornato);
+        salvaArchivio();
     }
 
     /**
@@ -201,7 +249,7 @@ public class SistemaPrenotazioni {
      * @return Lista ordinata dei docenti.
      */
     public List<Docente> getDocentiOrdinati() {
-        return null;
+        return this.gestoreDocenti.getDocentiOrdinati();
     }
 
     /**
@@ -210,7 +258,7 @@ public class SistemaPrenotazioni {
      * @return Lista ordinata dei docenti corrispondenti.
      */
     public List<Docente> cercaDocentiPerCognome(String cognome) {
-        return null;
+        return this.gestoreDocenti.cercaPerCognome(cognome);
     }
 
     /**
@@ -219,7 +267,7 @@ public class SistemaPrenotazioni {
      * @return Optional con il docente trovato o vuoto.
      */
     public Optional<Docente> cercaDocentePerEmail(String email) {
-        return Optional.empty();
+        return this.gestoreDocenti.cercaPerEmail(email);
     }
 
     /**
@@ -233,9 +281,8 @@ public class SistemaPrenotazioni {
      * @return Lista delle aule idonee e libere.
      * @throws ValidazioneException Se i parametri temporali o di capienza non sono validi.
      */
-    public List<Aula> cercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine,
-                                           int capMin, boolean elettr, boolean hw) throws ValidazioneException {
-        return null;
+    public List<Aula> cercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine, int capMin, boolean elettr, boolean hw) throws ValidazioneException {
+        return this.gestorePrenotazioni.cercaAuleDisponibili(this.gestoreAule.getTutteAule(), data, oraInizio, oraFine, capMin, elettr, hw);
     }
 
     /**
@@ -250,10 +297,8 @@ public class SistemaPrenotazioni {
      * @return Esito della valutazione preventiva.
      * @throws ValidazioneException Se i dati della richiesta non sono validi.
      */
-    public EsitoPrenotazione valutaPrenotazioneSingola(Aula aula, Docente docente, TipoAttivita tipo, String denom,
-                                                      LocalDate data, LocalTime oraInizio, LocalTime oraFine)
-            throws ValidazioneException {
-        return null;
+    public EsitoPrenotazione valutaPrenotazioneSingola(Aula aula, Docente docente, TipoAttivita tipo, String denom, LocalDate data, LocalTime oraInizio, LocalTime oraFine) throws ValidazioneException {
+       return this.gestorePrenotazioni.valutaPrenotazioneSingola(aula, docente, tipo, denom, data, oraInizio, oraFine, this.gestoreAule.getTutteAule());
     }
 
     /**
@@ -270,11 +315,9 @@ public class SistemaPrenotazioni {
      * @return Esito della valutazione preventiva.
      * @throws ValidazioneException Se i dati della ricorrenza non sono validi.
      */
-    public EsitoPrenotazione valutaPrenotazioneRicorrente(Aula aula, Docente docente, TipoAttivita tipo, String denom,
-                                                         LocalDate dataInizio, LocalDate dataFine, Set<DayOfWeek> giorni,
-                                                         LocalTime oraInizio, LocalTime oraFine)
+    public EsitoPrenotazione valutaPrenotazioneRicorrente(Aula aula, Docente docente, TipoAttivita tipo, String denom, LocalDate dataInizio, LocalDate dataFine, Set<DayOfWeek> giorni, LocalTime oraInizio, LocalTime oraFine)
             throws ValidazioneException {
-        return null;
+        return this.gestorePrenotazioni.valutaPrenotazioneRicorrente(aula, docente, tipo, denom, dataInizio, dataFine, giorni, oraInizio, oraFine, this.gestoreAule.getTutteAule());
     }
 
     /**
@@ -282,7 +325,7 @@ public class SistemaPrenotazioni {
      * @return Lista ordinata delle prenotazioni.
      */
     public List<Prenotazione> getPrenotazioniOrdinate() {
-        return null;
+        return this.gestorePrenotazioni.getPrenotazioniOrdinate();
     }
 
     /**
@@ -291,7 +334,7 @@ public class SistemaPrenotazioni {
      * @return Lista ordinata delle prenotazioni dell'aula.
      */
     public List<Prenotazione> filtraPerAula(String codiceAula) {
-        return null;
+       return this.gestorePrenotazioni.filtraPerAula(codiceAula);
     }
 
     /**
@@ -300,7 +343,7 @@ public class SistemaPrenotazioni {
      * @return Lista ordinata delle prenotazioni del docente.
      */
     public List<Prenotazione> filtraPerDocente(String emailDocente) {
-        return null;
+        return this.gestorePrenotazioni.filtraPerDocente(emailDocente);
     }
 
     /**
@@ -310,8 +353,9 @@ public class SistemaPrenotazioni {
      * @throws ElementoNonTrovatoException Se la prenotazione non esiste.
      * @throws ArchivioIOException Se il salvataggio fallisce.
      */
-    public void cancellaSingola(String idPrenotazione)
-            throws ValidazioneException, ElementoNonTrovatoException, ArchivioIOException {
+    public void cancellaSingola(String idPrenotazione) throws ValidazioneException, ElementoNonTrovatoException, ArchivioIOException {
+        this.gestorePrenotazioni.cancellaSingola(idPrenotazione);
+        salvaArchivio();
     }
 
     /**
@@ -322,8 +366,9 @@ public class SistemaPrenotazioni {
      * @throws ElementoNonTrovatoException Se la prenotazione non esiste.
      * @throws ArchivioIOException Se il salvataggio fallisce.
      */
-    public int cancellaSerieFutura(String idPrenotazione)
-            throws ValidazioneException, ElementoNonTrovatoException, ArchivioIOException {
-        return 0;
+    public int cancellaSerieFutura(String idPrenotazione) throws ValidazioneException, ElementoNonTrovatoException, ArchivioIOException {
+       int eliminate = this.gestorePrenotazioni.cancellaSerieFutura(idPrenotazione);
+        salvaArchivio();
+        return eliminate;
     }
 }
