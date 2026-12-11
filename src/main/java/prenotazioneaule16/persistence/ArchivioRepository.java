@@ -1,11 +1,6 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 /**
  * @file ArchivioRepository.java
- * @brief Specifica dell'interfaccia per la persistenza dell'archivio applicativo.
+ * @brief Interfaccia del contratto di persistenza per l'archivio dell'applicazione.
  * @author Gruppo 16
  */
 package prenotazioneaule16.persistence;
@@ -14,25 +9,28 @@ import prenotazioneaule16.exception.ArchivioIOException;
 import prenotazioneaule16.model.ArchivioDati;
 
 /**
- * @brief Interfaccia che astrae le operazioni di caricamento e salvataggio dell'archivio dati.
- * @author Gruppo 16
+ * @interface ArchivioRepository
+ * @brief Contratto astratto per il caricamento e il salvataggio locale dell'archivio completo
+ *        (aule, docenti e prenotazioni), introdotto secondo il principio DIP per consentire
+ *        la testabilità isolata tramite stub in memoria (NF9, NF11, VN4).
  */
 public interface ArchivioRepository {
 
     /**
-     * @brief Carica l'intero archivio dati dalla sorgente persistente.
-     * @return Istanza di ArchivioDati popolata con aule, docenti e prenotazioni salvate.
-     * @throws ArchivioIOException Se si verifica un errore di lettura o deserializzazione dei dati.
+     * @brief Carica l'intero stato dell'archivio dalla sorgente di persistenza (FI4.2, UC-19).
+     * @return Istanza non nulla di ArchivioDati; se la sorgente non esiste ancora (primo avvio),
+     *         restituisce un ArchivioDati vuoto senza sollevare eccezioni.
+     * @throws ArchivioIOException Se si verifica un errore di lettura o se i dati risultano corrotti (NF7).
      * @post result != null
      */
     ArchivioDati carica() throws ArchivioIOException;
 
     /**
-     * @brief Salva l'intero stato dell'archivio dati nella sorgente persistente.
-     * @param[in] archivio Contenitore dati da serializzare e memorizzare.
-     * @throws ArchivioIOException Se si verifica un errore di scrittura su memoria persistente.
+     * @brief Salva in modo persistente l'intero stato dell'archivio (FI4.1, UC-18).
+     * @param[in] archivio Contenitore non nullo contenente aule, docenti e prenotazioni da salvare.
+     * @throws ArchivioIOException Se si verifica un errore di I/O in fase di scrittura (NF7).
      * @pre archivio != null
-     * @post Lo stato di archivio è memorizzato in modo persistente.
+     * @post Lo stato di archivio è reso persistente; in caso di eccezione l'oggetto archivio rimane invariato.
      */
     void salva(ArchivioDati archivio) throws ArchivioIOException;
 }
