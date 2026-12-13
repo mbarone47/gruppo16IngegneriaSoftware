@@ -121,14 +121,12 @@ public class Prenotazione implements Comparable<Prenotazione> {
     }
 
     public void setAula(Aula aula) throws ValidazioneException {
-        if(aula==null){
-            if (aula == null) {
+        if (aula == null) {
             throw new ValidazioneException("L'aula della prenotazione è obbligatoria.");
         }
         this.aula = aula;
-        }
     }
-
+    
     public void setDocente(Docente docente) throws ValidazioneException {
         if (docente == null) {
             throw new ValidazioneException("Il docente responsabile è obbligatorio.");
