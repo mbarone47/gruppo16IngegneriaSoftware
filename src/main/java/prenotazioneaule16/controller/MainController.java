@@ -11,12 +11,21 @@
 package prenotazioneaule16.controller;
 
 import prenotazioneaule16.service.SistemaPrenotazioni;
+import javafx.fxml.FXML;
 
 /**
  * @brief Gestisce la finestra principale (MainView.fxml) e coordina l'aggiornamento dei controller figli.
  * @author Gruppo 16
  */
 public class MainController {
+    @FXML
+    private AuleController auleController;
+    @FXML
+    private DocentiController docentiController;
+    @FXML
+    private PrenotazioniController prenotazioniController;
+
+    private SistemaPrenotazioni sistema;
 
     /**
      * @brief Inietta la facciata applicativa nel controller principale e nei controller delle tre schede.
@@ -25,6 +34,17 @@ public class MainController {
      * @post I controller figli sono inizializzati e le viste risultano sincronizzate con l'archivio.
      */
     public void init(SistemaPrenotazioni sistema) {
+        this.sistema = sistema;
+
+        if (auleController != null) {
+            auleController.init(sistema);
+        }
+        if (docentiController != null) {
+            docentiController.init(sistema);
+        }
+        if (prenotazioniController != null) {
+            prenotazioniController.init(sistema);
+        }
     }
 
     /**
@@ -32,5 +52,18 @@ public class MainController {
      * @post Le viste di Aule, Docenti e Prenotazioni riflettono lo stato corrente di SistemaPrenotazioni.
      */
     public void aggiornaTutteLeViste() {
+        if (sistema == null) {
+            return;
+        }
+        if (auleController != null) {
+            auleController.onResetFiltri();
+        }
+        if (docentiController != null) {
+            docentiController.onResetFiltri();
+        }
+        if (prenotazioniController != null) {
+            prenotazioniController.onResetFiltri();
+        }
     }
+    
 }
