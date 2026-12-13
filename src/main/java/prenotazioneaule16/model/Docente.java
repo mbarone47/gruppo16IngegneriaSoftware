@@ -97,7 +97,7 @@ public class Docente implements Comparable<Docente> {
      * @post getEmailIstituzionale().equals(email.trim())
      */
     public void setEmailIstituzionale(String email) throws ValidazioneException {
-        this.emailIstituzionale = validaEmail(emailIstituzionale);
+        this.emailIstituzionale = validaEmail(email);
     }
 
     /**

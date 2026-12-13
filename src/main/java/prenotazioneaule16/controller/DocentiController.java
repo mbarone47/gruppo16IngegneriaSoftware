@@ -17,7 +17,7 @@ import prenotazioneaule16.service.SistemaPrenotazioni;
  * @author Gruppo 16
  */
 public class DocentiController {
-
+     
     /**
      * @brief Inizializza il controller collegandolo alla facciata applicativa e popolando la tabella docenti.
      * @param[in] sistema Facciata applicativa del sistema.
