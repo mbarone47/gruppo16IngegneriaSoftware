@@ -27,7 +27,7 @@ public class MainController {
 
     private SistemaPrenotazioni sistema;
 
-    /**
+   /**
      * @brief Inietta la facciata applicativa nel controller principale e nei controller delle tre schede.
      * @param[in] sistema Facciata applicativa condivisa.
      * @pre sistema != null
@@ -35,6 +35,7 @@ public class MainController {
      */
     public void init(SistemaPrenotazioni sistema) {
         this.sistema = sistema;
+
         Runnable aggiorna = new Runnable() {
             @Override
             public void run() {
@@ -43,10 +44,10 @@ public class MainController {
         };
 
         if (auleController != null) {
-            auleController.init(sistema);
+            auleController.init(sistema, aggiorna);
         }
         if (docentiController != null) {
-            docentiController.init(sistema);
+            docentiController.init(sistema, aggiorna);
         }
         if (prenotazioniController != null) {
             prenotazioniController.init(sistema);
