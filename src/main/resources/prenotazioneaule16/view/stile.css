@@ -1,0 +1,111 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : 14-dic-2026, 17.26.19
+    Author     : ciroc
+*/
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13.5px;
+    -fx-background-color: #f8fbff;
+}
+
+.label, .check-box {
+    -fx-text-fill: #1e3a5f;
+}
+
+/* Schede (TabPane) */
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #d0ecfd;
+}
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #0369a1;
+    -fx-font-weight: bold;
+}
+.tab-pane .tab:selected {
+    -fx-background-color: #f8fbff;
+    -fx-background-radius: 8 8 0 0;
+}
+
+/* Pulsanti */
+.button {
+    -fx-background-color: #bae6fd;
+    -fx-text-fill: #0c4a6e;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 7 15 7 15;
+    -fx-cursor: hand;
+}
+.button:hover {
+    -fx-background-color: #7dd3fc;
+}
+.button:disabled {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #94a3b8;
+}
+
+/* Campi input */
+.text-field, .combo-box, .date-picker {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #bae6fd;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+}
+.text-field:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: #38bdf8;
+}
+
+/* Tabelle chiare (niente grigio) */
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-control-inner-background: #ffffff;
+    -fx-control-inner-background-alt: #f4faff;
+    -fx-border-color: #bae6fd;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+.table-view .column-header-background {
+    -fx-background-color: #e0f2fe;
+}
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 36px;
+}
+.table-view .column-header .label {
+    -fx-text-fill: #0369a1;
+    -fx-font-weight: bold;
+}
+.table-cell {
+    -fx-text-fill: #1e293b;
+}
+.table-row-cell:hover {
+    -fx-background-color: #e0f2fe;
+}
+.table-row-cell:selected {
+    -fx-background-color: #bae6fd;
+}
+.table-row-cell:selected .text, .table-row-cell:selected .table-cell {
+    -fx-fill: #0c4a6e;
+    -fx-text-fill: #0c4a6e;
+    -fx-font-weight: bold;
+}
+
+/* Finestre di dialogo */
+.dialog-pane {
+    -fx-background-color: #f8fbff;
+}
+.dialog-pane .header-panel {
+    -fx-background-color: #d0ecfd;
+}
+.dialog-pane .header-panel .label {
+    -fx-text-fill: #0c4a6e;
+    -fx-font-weight: bold;
+}
