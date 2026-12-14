@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacepreno
 </div><!--header-->
 <div class="contents">
 
-<p>Interfaccia che astrae le operazioni di caricamento e salvataggio dell'archivio dati.  
+<p>Contratto astratto per il caricamento e il salvataggio locale dell'archivio completo (aule, docenti e prenotazioni), introdotto secondo il principio DIP per consentire la testabilità isolata tramite stub in memoria (NF9, NF11, VN4).  
  <a href="#details">More...</a></p>
 <div class="dynheader">
 Inheritance diagram for prenotazioneaule16.persistence.ArchivioRepository:</div>
@@ -120,20 +120,19 @@ Inheritance diagram for prenotazioneaule16.persistence.ArchivioRepository:</div>
  <div class="center">
   <img src="interfaceprenotazioneaule16_1_1persistence_1_1_archivio_repository.png" usemap="#prenotazioneaule16_2Epersistence_2EArchivioRepository_map" alt=""/>
   <map id="prenotazioneaule16_2Epersistence_2EArchivioRepository_map" name="prenotazioneaule16_2Epersistence_2EArchivioRepository_map">
-<area href="classprenotazioneaule16_1_1persistence_1_1_json_archivio_repository.html" title="Implementa ArchivioRepository salvando e caricando l&#39;archivio su file locale JSON in codifica UTF-8." alt="prenotazioneaule16.persistence.JsonArchivioRepository" shape="rect" coords="0,56,331,80"/>
+<area href="classprenotazioneaule16_1_1persistence_1_1_json_archivio_repository.html" title="Implementa ArchivioRepository salvando e caricando l&#39;archivio su un unico file locale JSON in codific..." alt="prenotazioneaule16.persistence.JsonArchivioRepository" shape="rect" coords="0,56,331,80"/>
   </map>
 </div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a8876adca5a71927a4b592b30bb63a3db" id="r_a8876adca5a71927a4b592b30bb63a3db"><td class="memItemLeft"><a class="el" href="classprenotazioneaule16_1_1model_1_1_archivio_dati.html">ArchivioDati</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8876adca5a71927a4b592b30bb63a3db">carica</a> ()  throws <a class="el" href="classprenotazioneaule16_1_1exception_1_1_archivio_i_o_exception.html">ArchivioIOException</a></td></tr>
-<tr class="memdesc:a8876adca5a71927a4b592b30bb63a3db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carica l'intero archivio dati dalla sorgente persistente.  <br /></td></tr>
+<tr class="memdesc:a8876adca5a71927a4b592b30bb63a3db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carica l'intero stato dell'archivio dalla sorgente di persistenza (FI4.2, UC-19).  <br /></td></tr>
 <tr class="memitem:a7dea8f389d0f57659f2eac38ab9cdf3f" id="r_a7dea8f389d0f57659f2eac38ab9cdf3f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7dea8f389d0f57659f2eac38ab9cdf3f">salva</a> (<a class="el" href="classprenotazioneaule16_1_1model_1_1_archivio_dati.html">ArchivioDati</a> archivio)  throws <a class="el" href="classprenotazioneaule16_1_1exception_1_1_archivio_i_o_exception.html">ArchivioIOException</a></td></tr>
-<tr class="memdesc:a7dea8f389d0f57659f2eac38ab9cdf3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Salva l'intero stato dell'archivio dati nella sorgente persistente.  <br /></td></tr>
+<tr class="memdesc:a7dea8f389d0f57659f2eac38ab9cdf3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Salva in modo persistente l'intero stato dell'archivio (FI4.1, UC-18).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Interfaccia che astrae le operazioni di caricamento e salvataggio dell'archivio dati. </p>
-<dl class="section author"><dt>Author</dt><dd>Gruppo 16 </dd></dl>
+<div class="textblock"><p>Contratto astratto per il caricamento e il salvataggio locale dell'archivio completo (aule, docenti e prenotazioni), introdotto secondo il principio DIP per consentire la testabilità isolata tramite stub in memoria (NF9, NF11, VN4). </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a8876adca5a71927a4b592b30bb63a3db" name="a8876adca5a71927a4b592b30bb63a3db"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8876adca5a71927a4b592b30bb63a3db">&#9670;&#160;</a></span>carica()</h2>
@@ -150,11 +149,11 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Carica l'intero archivio dati dalla sorgente persistente. </p>
-<dl class="section return"><dt>Returns</dt><dd>Istanza di <a class="el" href="classprenotazioneaule16_1_1model_1_1_archivio_dati.html" title="Contenitore serializzabile dell&#39;intero stato dell&#39;archivio (aule, docenti, prenotazioni).">ArchivioDati</a> popolata con aule, docenti e prenotazioni salvate. </dd></dl>
+<p>Carica l'intero stato dell'archivio dalla sorgente di persistenza (FI4.2, UC-19). </p>
+<dl class="section return"><dt>Returns</dt><dd>Istanza non nulla di <a class="el" href="classprenotazioneaule16_1_1model_1_1_archivio_dati.html" title="Contenitore serializzabile dell&#39;intero stato dell&#39;archivio (aule, docenti, prenotazioni).">ArchivioDati</a>; se la sorgente non esiste ancora (primo avvio), restituisce un <a class="el" href="classprenotazioneaule16_1_1model_1_1_archivio_dati.html" title="Contenitore serializzabile dell&#39;intero stato dell&#39;archivio (aule, docenti, prenotazioni).">ArchivioDati</a> vuoto senza sollevare eccezioni. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classprenotazioneaule16_1_1exception_1_1_archivio_i_o_exception.html" title="Eccezione controllata lanciata in caso di errori di lettura, scrittura o parsing del file locale JSON...">ArchivioIOException</a></td><td>Se si verifica un errore di lettura o deserializzazione dei dati. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classprenotazioneaule16_1_1exception_1_1_archivio_i_o_exception.html" title="Eccezione controllata lanciata in caso di errori di lettura, scrittura o parsing del file locale JSON...">ArchivioIOException</a></td><td>Se si verifica un errore di lettura o se i dati risultano corrotti (NF7). </td></tr>
   </table>
   </dd>
 </dl>
@@ -179,21 +178,21 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Salva l'intero stato dell'archivio dati nella sorgente persistente. </p>
+<p>Salva in modo persistente l'intero stato dell'archivio (FI4.1, UC-18). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">archivio</td><td>Contenitore dati da serializzare e memorizzare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">archivio</td><td>Contenitore non nullo contenente aule, docenti e prenotazioni da salvare. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classprenotazioneaule16_1_1exception_1_1_archivio_i_o_exception.html" title="Eccezione controllata lanciata in caso di errori di lettura, scrittura o parsing del file locale JSON...">ArchivioIOException</a></td><td>Se si verifica un errore di scrittura su memoria persistente. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classprenotazioneaule16_1_1exception_1_1_archivio_i_o_exception.html" title="Eccezione controllata lanciata in caso di errori di lettura, scrittura o parsing del file locale JSON...">ArchivioIOException</a></td><td>Se si verifica un errore di I/O in fase di scrittura (NF7). </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd>archivio != null </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd>Lo stato di archivio è memorizzato in modo persistente. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Lo stato di archivio è reso persistente; in caso di eccezione l'oggetto archivio rimane invariato. </dd></dl>
 
 <p>Implemented in <a class="el" href="classprenotazioneaule16_1_1persistence_1_1_json_archivio_repository.html#afc849554218fa9aede996d15ccca3b2a">prenotazioneaule16.persistence.JsonArchivioRepository</a>.</p>
 

@@ -114,8 +114,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_app_8java.htm
 
 <p>Specifica della classe principale di avvio dell'applicazione JavaFX.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>import javafx.application.Application;</code><br />
+<div class="textblock"><code>import java.nio.file.Path;</code><br />
+<code>import java.nio.file.Paths;</code><br />
+<code>import javafx.application.Application;</code><br />
+<code>import javafx.fxml.FXMLLoader;</code><br />
+<code>import javafx.scene.Parent;</code><br />
+<code>import javafx.scene.Scene;</code><br />
+<code>import javafx.scene.control.Alert;</code><br />
 <code>import javafx.stage.Stage;</code><br />
+<code>import prenotazioneaule16.exception.ArchivioIOException;</code><br />
+<code>import prenotazioneaule16.persistence.ArchivioRepository;</code><br />
+<code>import prenotazioneaule16.persistence.JsonArchivioRepository;</code><br />
+<code>import prenotazioneaule16.service.SistemaPrenotazioni;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>

@@ -9,5 +9,6 @@ var classprenotazioneaule16_1_1model_1_1_docente =
     [ "hashCode", "classprenotazioneaule16_1_1model_1_1_docente.html#a1afdc19eda1ed02cc004e9392cc82407", null ],
     [ "setCognome", "classprenotazioneaule16_1_1model_1_1_docente.html#ab0116d0c815b400377203893d0273168", null ],
     [ "setEmailIstituzionale", "classprenotazioneaule16_1_1model_1_1_docente.html#aa1283d1a8ebe1aa874171ca02c3ae41b", null ],
-    [ "setNome", "classprenotazioneaule16_1_1model_1_1_docente.html#af616df2c90e443f73100052f2fcac29d", null ]
+    [ "setNome", "classprenotazioneaule16_1_1model_1_1_docente.html#af616df2c90e443f73100052f2fcac29d", null ],
+    [ "toString", "classprenotazioneaule16_1_1model_1_1_docente.html#ad1f7ac179103bb5bb14f24add2ebc351", null ]
 ];

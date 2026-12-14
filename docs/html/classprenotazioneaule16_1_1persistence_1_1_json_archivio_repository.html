@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classprenotazi
 </div><!--header-->
 <div class="contents">
 
-<p>Implementa <a class="el" href="interfaceprenotazioneaule16_1_1persistence_1_1_archivio_repository.html" title="Interfaccia che astrae le operazioni di caricamento e salvataggio dell&#39;archivio dati.">ArchivioRepository</a> salvando e caricando l'archivio su file locale JSON in codifica UTF-8.  
+<p>Implementa <a class="el" href="interfaceprenotazioneaule16_1_1persistence_1_1_archivio_repository.html" title="Contratto astratto per il caricamento e il salvataggio locale dell&#39;archivio completo (aule,...">ArchivioRepository</a> salvando e caricando l'archivio su un unico file locale JSON in codifica UTF-8 mediante scrittura diretta (FI4.1, FI4.2, NF6, NF12).  
  <a href="#details">More...</a></p>
 <div class="dynheader">
 Inheritance diagram for prenotazioneaule16.persistence.JsonArchivioRepository:</div>
@@ -120,22 +120,24 @@ Inheritance diagram for prenotazioneaule16.persistence.JsonArchivioRepository:</
  <div class="center">
   <img src="classprenotazioneaule16_1_1persistence_1_1_json_archivio_repository.png" usemap="#prenotazioneaule16_2Epersistence_2EJsonArchivioRepository_map" alt=""/>
   <map id="prenotazioneaule16_2Epersistence_2EJsonArchivioRepository_map" name="prenotazioneaule16_2Epersistence_2EJsonArchivioRepository_map">
-<area href="interfaceprenotazioneaule16_1_1persistence_1_1_archivio_repository.html" title="Interfaccia che astrae le operazioni di caricamento e salvataggio dell&#39;archivio dati." alt="prenotazioneaule16.persistence.ArchivioRepository" shape="rect" coords="0,0,331,24"/>
+<area href="interfaceprenotazioneaule16_1_1persistence_1_1_archivio_repository.html" title="Contratto astratto per il caricamento e il salvataggio locale dell&#39;archivio completo (aule,..." alt="prenotazioneaule16.persistence.ArchivioRepository" shape="rect" coords="0,0,331,24"/>
   </map>
 </div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a49196852a13d93e774a2d8e2af1d5477" id="r_a49196852a13d93e774a2d8e2af1d5477"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a49196852a13d93e774a2d8e2af1d5477">JsonArchivioRepository</a> (Path percorsoFile)</td></tr>
-<tr class="memdesc:a49196852a13d93e774a2d8e2af1d5477"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce un repository JSON associato al percorso file specificato.  <br /></td></tr>
+<tr class="memdesc:a49196852a13d93e774a2d8e2af1d5477"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce un repository JSON associato al percorso file indicato (NF10, NF12).  <br /></td></tr>
 <tr class="memitem:a21f8f4560fde4449f55ec64f885cbd91" id="r_a21f8f4560fde4449f55ec64f885cbd91"><td class="memItemLeft"><a class="el" href="classprenotazioneaule16_1_1model_1_1_archivio_dati.html">ArchivioDati</a>&#160;</td><td class="memItemRight"><a class="el" href="#a21f8f4560fde4449f55ec64f885cbd91">carica</a> ()  throws <a class="el" href="classprenotazioneaule16_1_1exception_1_1_archivio_i_o_exception.html">ArchivioIOException</a> </td></tr>
-<tr class="memdesc:a21f8f4560fde4449f55ec64f885cbd91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carica l'intero archivio dati dalla sorgente persistente.  <br /></td></tr>
+<tr class="memdesc:a21f8f4560fde4449f55ec64f885cbd91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carica l'archivio dal file JSON in UTF-8 ricostruendo i riferimenti coerenti tra entità (FI4.2, ED4.2, UC-19).  <br /></td></tr>
 <tr class="memitem:afc849554218fa9aede996d15ccca3b2a" id="r_afc849554218fa9aede996d15ccca3b2a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afc849554218fa9aede996d15ccca3b2a">salva</a> (<a class="el" href="classprenotazioneaule16_1_1model_1_1_archivio_dati.html">ArchivioDati</a> archivio)  throws <a class="el" href="classprenotazioneaule16_1_1exception_1_1_archivio_i_o_exception.html">ArchivioIOException</a> </td></tr>
-<tr class="memdesc:afc849554218fa9aede996d15ccca3b2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Salva l'intero stato dell'archivio dati nella sorgente persistente.  <br /></td></tr>
+<tr class="memdesc:afc849554218fa9aede996d15ccca3b2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Salva l'intero archivio sul file JSON in UTF-8 con scrittura diretta e creazione delle directory padre (FI4.1, NF6).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Implementa <a class="el" href="interfaceprenotazioneaule16_1_1persistence_1_1_archivio_repository.html" title="Interfaccia che astrae le operazioni di caricamento e salvataggio dell&#39;archivio dati.">ArchivioRepository</a> salvando e caricando l'archivio su file locale JSON in codifica UTF-8. </p>
-<dl class="section author"><dt>Author</dt><dd>Gruppo 16 </dd></dl>
+<div class="textblock"><p>Implementa <a class="el" href="interfaceprenotazioneaule16_1_1persistence_1_1_archivio_repository.html" title="Contratto astratto per il caricamento e il salvataggio locale dell&#39;archivio completo (aule,...">ArchivioRepository</a> salvando e caricando l'archivio su un unico file locale JSON in codifica UTF-8 mediante scrittura diretta (FI4.1, FI4.2, NF6, NF12). </p>
+<dl class="section invariant"><dt>Invariant</dt><dd>percorsoFile != null </dd>
+<dd>
+gson != null </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a49196852a13d93e774a2d8e2af1d5477" name="a49196852a13d93e774a2d8e2af1d5477"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a49196852a13d93e774a2d8e2af1d5477">&#9670;&#160;</a></span>JsonArchivioRepository()</h2>
@@ -152,15 +154,15 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Costruisce un repository JSON associato al percorso file specificato. </p>
+<p>Costruisce un repository JSON associato al percorso file indicato (NF10, NF12). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">percorsoFile</td><td>Percorso del file JSON locale. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">percorsoFile</td><td>Percorso del file locale JSON (indipendente dal sistema operativo). </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd>percorsoFile != null </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd>Il repository è configurato per operare sul file indicato. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Il repository è configurato sul file indicato con serializzatore Gson pronto all'uso. </dd></dl>
 
 </div>
 </div>
@@ -180,11 +182,11 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Carica l'intero archivio dati dalla sorgente persistente. </p>
-<dl class="section return"><dt>Returns</dt><dd>Istanza di <a class="el" href="classprenotazioneaule16_1_1model_1_1_archivio_dati.html" title="Contenitore serializzabile dell&#39;intero stato dell&#39;archivio (aule, docenti, prenotazioni).">ArchivioDati</a> popolata con aule, docenti e prenotazioni salvate. </dd></dl>
+<p>Carica l'archivio dal file JSON in UTF-8 ricostruendo i riferimenti coerenti tra entità (FI4.2, ED4.2, UC-19). </p>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classprenotazioneaule16_1_1model_1_1_archivio_dati.html" title="Contenitore serializzabile dell&#39;intero stato dell&#39;archivio (aule, docenti, prenotazioni).">ArchivioDati</a> popolato con aule, docenti e prenotazioni, oppure vuoto se il file non esiste ancora. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classprenotazioneaule16_1_1exception_1_1_archivio_i_o_exception.html" title="Eccezione controllata lanciata in caso di errori di lettura, scrittura o parsing del file locale JSON...">ArchivioIOException</a></td><td>Se si verifica un errore di lettura o deserializzazione dei dati. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classprenotazioneaule16_1_1exception_1_1_archivio_i_o_exception.html" title="Eccezione controllata lanciata in caso di errori di lettura, scrittura o parsing del file locale JSON...">ArchivioIOException</a></td><td>Se il file è illeggibile, malformato, corrotto o contiene riferimenti incoerenti (NF7). </td></tr>
   </table>
   </dd>
 </dl>
@@ -209,21 +211,21 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Salva l'intero stato dell'archivio dati nella sorgente persistente. </p>
+<p>Salva l'intero archivio sul file JSON in UTF-8 con scrittura diretta e creazione delle directory padre (FI4.1, NF6). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">archivio</td><td>Contenitore dati da serializzare e memorizzare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">archivio</td><td>Contenitore non nullo da serializzare su disco. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classprenotazioneaule16_1_1exception_1_1_archivio_i_o_exception.html" title="Eccezione controllata lanciata in caso di errori di lettura, scrittura o parsing del file locale JSON...">ArchivioIOException</a></td><td>Se si verifica un errore di scrittura su memoria persistente. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classprenotazioneaule16_1_1exception_1_1_archivio_i_o_exception.html" title="Eccezione controllata lanciata in caso di errori di lettura, scrittura o parsing del file locale JSON...">ArchivioIOException</a></td><td>Se la creazione delle directory o la scrittura del file fallisce (NF7). </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd>archivio != null </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd>Lo stato di archivio è memorizzato in modo persistente. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Il file JSON contiene la rappresentazione completa e aggiornata di archivio con stream correttamente chiuso. </dd></dl>
 
 <p>Implements <a class="el" href="interfaceprenotazioneaule16_1_1persistence_1_1_archivio_repository.html#a7dea8f389d0f57659f2eac38ab9cdf3f">prenotazioneaule16.persistence.ArchivioRepository</a>.</p>
 

@@ -4,8 +4,8 @@ var indexSectionsWithContent =
   1: "adegjmpstv",
   2: "p",
   3: "adegjmpstv",
-  4: "acdefghijmoprsv",
-  5: "acelnos"
+  4: "acdefghijmoprstv",
+  5: "acdelnos"
 };
 
 var indexSectionNames =

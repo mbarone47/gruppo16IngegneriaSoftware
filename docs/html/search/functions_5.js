@@ -2,7 +2,7 @@ var searchData=
 [
   ['gestoreaule_0',['GestoreAule',['../classprenotazioneaule16_1_1service_1_1_gestore_aule.html#aaafb5f1811e0ebd0f10deed73021d5b9',1,'prenotazioneaule16::service::GestoreAule']]],
   ['gestoredocenti_1',['GestoreDocenti',['../classprenotazioneaule16_1_1service_1_1_gestore_docenti.html#a487e8fa6499171c8b8a18363e839758f',1,'prenotazioneaule16::service::GestoreDocenti']]],
-  ['gestoreprenotazioni_2',['GestorePrenotazioni',['../classprenotazioneaule16_1_1service_1_1_gestore_prenotazioni.html#a1e193584c03cf2c7937135c259d951c6',1,'prenotazioneaule16::service::GestorePrenotazioni']]],
+  ['gestoreprenotazioni_2',['GestorePrenotazioni',['../classprenotazioneaule16_1_1service_1_1_gestore_prenotazioni.html#a1e193584c03cf2c7937135c259d951c6',1,'prenotazioneaule16.service.GestorePrenotazioni.GestorePrenotazioni()'],['../classprenotazioneaule16_1_1service_1_1_gestore_prenotazioni.html#ab542a5cb6bc727ade529a77bff4fe399',1,'prenotazioneaule16.service.GestorePrenotazioni.GestorePrenotazioni(int maxConflittiRicorrenza)']]],
   ['getaula_3',['getAula',['../classprenotazioneaule16_1_1model_1_1_prenotazione.html#aa87f86b5dd28389cd7ad12a1c0f0e653',1,'prenotazioneaule16::model::Prenotazione']]],
   ['getaule_4',['getAule',['../classprenotazioneaule16_1_1model_1_1_archivio_dati.html#afa17af85be8adbad333fd0868ca5da26',1,'prenotazioneaule16::model::ArchivioDati']]],
   ['getcapienza_5',['getCapienza',['../classprenotazioneaule16_1_1model_1_1_aula.html#a80b1d5a443752c59eedd04ae19cc7c12',1,'prenotazioneaule16::model::Aula']]],
