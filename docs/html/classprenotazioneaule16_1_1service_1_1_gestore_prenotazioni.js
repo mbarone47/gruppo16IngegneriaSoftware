@@ -1,6 +1,7 @@
 var classprenotazioneaule16_1_1service_1_1_gestore_prenotazioni =
 [
     [ "GestorePrenotazioni", "classprenotazioneaule16_1_1service_1_1_gestore_prenotazioni.html#a1e193584c03cf2c7937135c259d951c6", null ],
+    [ "GestorePrenotazioni", "classprenotazioneaule16_1_1service_1_1_gestore_prenotazioni.html#ab542a5cb6bc727ade529a77bff4fe399", null ],
     [ "cancellaSerieFutura", "classprenotazioneaule16_1_1service_1_1_gestore_prenotazioni.html#a6c7c2f2fc7af84e3b102497ed8c92be2", null ],
     [ "cancellaSingola", "classprenotazioneaule16_1_1service_1_1_gestore_prenotazioni.html#addff8c83083b432da3930a89c0051128", null ],
     [ "cercaAuleDisponibili", "classprenotazioneaule16_1_1service_1_1_gestore_prenotazioni.html#ad5cd4058902797156fe59ff45e8d16db", null ],

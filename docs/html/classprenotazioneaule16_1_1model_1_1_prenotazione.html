@@ -123,10 +123,9 @@ Inheritance diagram for prenotazioneaule16.model.Prenotazione:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:af46aa4cab175cae022e32313ca4c2642" id="r_af46aa4cab175cae022e32313ca4c2642"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af46aa4cab175cae022e32313ca4c2642">Prenotazione</a> (String idPrenotazione, <a class="el" href="classprenotazioneaule16_1_1model_1_1_aula.html">Aula</a> aula, <a class="el" href="classprenotazioneaule16_1_1model_1_1_docente.html">Docente</a> docente, <a class="el" href="enumprenotazioneaule16_1_1model_1_1_tipo_attivita.html">TipoAttivita</a> tipoAttivita, String denominazione, LocalDate data, LocalTime oraInizio, LocalTime oraFine)  throws <a class="el" href="classprenotazioneaule16_1_1exception_1_1_validazione_exception.html">ValidazioneException</a> </td></tr>
-<tr class="memdesc:af46aa4cab175cae022e32313ca4c2642"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce una nuova <a class="el" href="classprenotazioneaule16_1_1model_1_1_prenotazione.html" title="Rappresenta una singola occorrenza di prenotazione (singola o appartenente a una serie ricorrente).">Prenotazione</a> singola verificando le invarianti di dominio.  <br /></td></tr>
 <tr class="memitem:abc82c4523e35ab018b756d11240c23cc" id="r_abc82c4523e35ab018b756d11240c23cc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#abc82c4523e35ab018b756d11240c23cc">Prenotazione</a> (String idPrenotazione, <a class="el" href="classprenotazioneaule16_1_1model_1_1_aula.html">Aula</a> aula, <a class="el" href="classprenotazioneaule16_1_1model_1_1_docente.html">Docente</a> docente, <a class="el" href="enumprenotazioneaule16_1_1model_1_1_tipo_attivita.html">TipoAttivita</a> tipoAttivita, String denominazione, LocalDate data, LocalTime oraInizio, LocalTime oraFine, String idSerie, Set&lt; DayOfWeek &gt; giorniSettimana, LocalDate dataFineRicorrenza)  throws <a class="el" href="classprenotazioneaule16_1_1exception_1_1_validazione_exception.html">ValidazioneException</a> </td></tr>
-<tr class="memdesc:abc82c4523e35ab018b756d11240c23cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce un'occorrenza di <a class="el" href="classprenotazioneaule16_1_1model_1_1_prenotazione.html" title="Rappresenta una singola occorrenza di prenotazione (singola o appartenente a una serie ricorrente).">Prenotazione</a> appartenente a una serie ricorrente settimanale.  <br /></td></tr>
+<tr class="memdesc:abc82c4523e35ab018b756d11240c23cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce una nuova <a class="el" href="classprenotazioneaule16_1_1model_1_1_prenotazione.html" title="Rappresenta una singola occorrenza di prenotazione (singola o appartenente a una serie ricorrente).">Prenotazione</a> singola verificando le invarianti di dominio.  <br /></td></tr>
+<tr class="memitem:af46aa4cab175cae022e32313ca4c2642" id="r_af46aa4cab175cae022e32313ca4c2642"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af46aa4cab175cae022e32313ca4c2642">Prenotazione</a> (String idPrenotazione, <a class="el" href="classprenotazioneaule16_1_1model_1_1_aula.html">Aula</a> aula, <a class="el" href="classprenotazioneaule16_1_1model_1_1_docente.html">Docente</a> docente, <a class="el" href="enumprenotazioneaule16_1_1model_1_1_tipo_attivita.html">TipoAttivita</a> tipoAttivita, String denominazione, LocalDate data, LocalTime oraInizio, LocalTime oraFine)  throws <a class="el" href="classprenotazioneaule16_1_1exception_1_1_validazione_exception.html">ValidazioneException</a> </td></tr>
 <tr class="memitem:acc53b929afdc4dcb7a096cba6a3fd82f" id="r_acc53b929afdc4dcb7a096cba6a3fd82f"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#acc53b929afdc4dcb7a096cba6a3fd82f">getIdPrenotazione</a> ()</td></tr>
 <tr class="memitem:aa87f86b5dd28389cd7ad12a1c0f0e653" id="r_aa87f86b5dd28389cd7ad12a1c0f0e653"><td class="memItemLeft"><a class="el" href="classprenotazioneaule16_1_1model_1_1_aula.html">Aula</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa87f86b5dd28389cd7ad12a1c0f0e653">getAula</a> ()</td></tr>
 <tr class="memitem:a04f81937e0440eec649bbf695298c998" id="r_a04f81937e0440eec649bbf695298c998"><td class="memItemLeft"><a class="el" href="classprenotazioneaule16_1_1model_1_1_docente.html">Docente</a>&#160;</td><td class="memItemRight"><a class="el" href="#a04f81937e0440eec649bbf695298c998">getDocente</a> ()</td></tr>
@@ -147,15 +146,17 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a4a94ee182bc3cb1daac61499d6650bac" id="r_a4a94ee182bc3cb1daac61499d6650bac"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4a94ee182bc3cb1daac61499d6650bac">setOraFine</a> (LocalTime oraFine)  throws <a class="el" href="classprenotazioneaule16_1_1exception_1_1_validazione_exception.html">ValidazioneException</a> </td></tr>
 <tr class="memitem:ab137da1b639c285f5d12b6c3707c0dc9" id="r_ab137da1b639c285f5d12b6c3707c0dc9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab137da1b639c285f5d12b6c3707c0dc9">setIdSerie</a> (String id)</td></tr>
 <tr class="memitem:a3b490b0e1156197fd55afdaf69514429" id="r_a3b490b0e1156197fd55afdaf69514429"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3b490b0e1156197fd55afdaf69514429">setGiorniSettimana</a> (Set&lt; DayOfWeek &gt; giorniSettimana)</td></tr>
-<tr class="memitem:a7e19cadca4753a297a15cddb906a7c51" id="r_a7e19cadca4753a297a15cddb906a7c51"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7e19cadca4753a297a15cddb906a7c51">setDataFineRicorrenza</a> (LocalDate data)</td></tr>
+<tr class="memitem:a7e19cadca4753a297a15cddb906a7c51" id="r_a7e19cadca4753a297a15cddb906a7c51"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7e19cadca4753a297a15cddb906a7c51">setDataFineRicorrenza</a> (LocalDate data)  throws <a class="el" href="classprenotazioneaule16_1_1exception_1_1_validazione_exception.html">ValidazioneException</a></td></tr>
 <tr class="memitem:abab668394f7e40cd2457b62f76cae17c" id="r_abab668394f7e40cd2457b62f76cae17c"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#abab668394f7e40cd2457b62f76cae17c">isRicorrente</a> ()</td></tr>
 <tr class="memdesc:abab668394f7e40cd2457b62f76cae17c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se la prenotazione appartiene a una serie ricorrente.  <br /></td></tr>
-<tr class="memitem:a6ebb1e6fd4f87fe591b315cbe69a9351" id="r_a6ebb1e6fd4f87fe591b315cbe69a9351"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a6ebb1e6fd4f87fe591b315cbe69a9351">siSovrapponeA</a> (<a class="el" href="#af46aa4cab175cae022e32313ca4c2642">Prenotazione</a> altra)</td></tr>
+<tr class="memitem:a6ebb1e6fd4f87fe591b315cbe69a9351" id="r_a6ebb1e6fd4f87fe591b315cbe69a9351"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a6ebb1e6fd4f87fe591b315cbe69a9351">siSovrapponeA</a> (<a class="el" href="#abc82c4523e35ab018b756d11240c23cc">Prenotazione</a> altra)</td></tr>
 <tr class="memdesc:a6ebb1e6fd4f87fe591b315cbe69a9351"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se la prenotazione si sovrappone temporalmente a un'altra prenotazione (ammettendo fasce contigue).  <br /></td></tr>
-<tr class="memitem:af1825faf0d6dcdd294d7a05be4b1511f" id="r_af1825faf0d6dcdd294d7a05be4b1511f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af1825faf0d6dcdd294d7a05be4b1511f">compareTo</a> (<a class="el" href="#af46aa4cab175cae022e32313ca4c2642">Prenotazione</a> altra)</td></tr>
+<tr class="memitem:af1825faf0d6dcdd294d7a05be4b1511f" id="r_af1825faf0d6dcdd294d7a05be4b1511f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af1825faf0d6dcdd294d7a05be4b1511f">compareTo</a> (<a class="el" href="#abc82c4523e35ab018b756d11240c23cc">Prenotazione</a> altra)</td></tr>
 <tr class="memdesc:af1825faf0d6dcdd294d7a05be4b1511f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ordina cronologicamente le prenotazioni per data crescente, oraInizio crescente e idPrenotazione.  <br /></td></tr>
 <tr class="memitem:a1440e288ce45cb7f8e190a3cd48aeafc" id="r_a1440e288ce45cb7f8e190a3cd48aeafc"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a1440e288ce45cb7f8e190a3cd48aeafc">equals</a> (Object o)</td></tr>
 <tr class="memitem:a72fcab33d7a7cb0f1ed4f85bf661c330" id="r_a72fcab33d7a7cb0f1ed4f85bf661c330"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a72fcab33d7a7cb0f1ed4f85bf661c330">hashCode</a> ()</td></tr>
+<tr class="memitem:aedad755af7b803f775d83ce358fe3906" id="r_aedad755af7b803f775d83ce358fe3906"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#aedad755af7b803f775d83ce358fe3906">toString</a> ()</td></tr>
+<tr class="memdesc:aedad755af7b803f775d83ce358fe3906"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce una descrizione testuale sintetica della prenotazione.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Rappresenta una singola occorrenza di prenotazione (singola o appartenente a una serie ricorrente). </p>
@@ -170,82 +171,8 @@ Public Member Functions</h2></td></tr>
 <dd>
 <a class="el" href="#a2b6db14b3772dddcfa39f6989ce64775">getIdSerie()</a> == null || (<a class="el" href="#a7120f16bf190229ed46a63b5c78c75b8">getDataFineRicorrenza()</a> != null &amp;&amp; <a class="el" href="#a7ac3ea7ddd8bc84f3e43b259702b5b74">getGiorniSettimana()</a> != null &amp;&amp; !getGiorniSettimana().isEmpty()) </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="af46aa4cab175cae022e32313ca4c2642" name="af46aa4cab175cae022e32313ca4c2642"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af46aa4cab175cae022e32313ca4c2642">&#9670;&#160;</a></span>Prenotazione() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">prenotazioneaule16.model.Prenotazione.Prenotazione </td>
-          <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>idPrenotazione</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classprenotazioneaule16_1_1model_1_1_aula.html">Aula</a></td>          <td class="paramname"><span class="paramname"><em>aula</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classprenotazioneaule16_1_1model_1_1_docente.html">Docente</a></td>          <td class="paramname"><span class="paramname"><em>docente</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="enumprenotazioneaule16_1_1model_1_1_tipo_attivita.html">TipoAttivita</a></td>          <td class="paramname"><span class="paramname"><em>tipoAttivita</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>denominazione</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LocalTime</td>          <td class="paramname"><span class="paramname"><em>oraInizio</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LocalTime</td>          <td class="paramname"><span class="paramname"><em>oraFine</em></span>&#160;) throws <a class="el" href="classprenotazioneaule16_1_1exception_1_1_validazione_exception.html">ValidazioneException</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Costruisce una nuova <a class="el" href="classprenotazioneaule16_1_1model_1_1_prenotazione.html" title="Rappresenta una singola occorrenza di prenotazione (singola o appartenente a una serie ricorrente).">Prenotazione</a> singola verificando le invarianti di dominio. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">idPrenotazione</td><td>Identificativo univoco della prenotazione. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td><a class="el" href="classprenotazioneaule16_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula universitaria e verifica la compatibilità con criteri di ricerca e sostituzione.">Aula</a> assegnata alla prenotazione. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">docente</td><td><a class="el" href="classprenotazioneaule16_1_1model_1_1_docente.html" title="Rappresenta un docente universitario responsabile di attività didattiche.">Docente</a> responsabile dell'attività. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">tipoAttivita</td><td>Tipologia di attività didattica. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">denominazione</td><td>Denominazione o titolo dell'attività. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Data della prenotazione. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">oraInizio</td><td>Orario di inizio dell'attività. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">oraFine</td><td>Orario di fine dell'attività. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classprenotazioneaule16_1_1exception_1_1_validazione_exception.html" title="Eccezione controllata lanciata in caso di violazione dei vincoli di dominio o input non validi.">ValidazioneException</a></td><td>Se i campi obbligatori sono nulli/vuoti o oraInizio non precede oraFine. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section pre"><dt>Precondition</dt><dd>Parametri obbligatori non nulli, denominazione non vuota, oraInizio.isBefore(oraFine) </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd>!isRicorrente() e inizializza l'occorrenza mantenendo le invarianti. </dd></dl>
-
-</div>
-</div>
 <a id="abc82c4523e35ab018b756d11240c23cc" name="abc82c4523e35ab018b756d11240c23cc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abc82c4523e35ab018b756d11240c23cc">&#9670;&#160;</a></span>Prenotazione() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#abc82c4523e35ab018b756d11240c23cc">&#9670;&#160;</a></span>Prenotazione() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -308,31 +235,79 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Costruisce un'occorrenza di <a class="el" href="classprenotazioneaule16_1_1model_1_1_prenotazione.html" title="Rappresenta una singola occorrenza di prenotazione (singola o appartenente a una serie ricorrente).">Prenotazione</a> appartenente a una serie ricorrente settimanale. </p>
+<p>Costruisce una nuova <a class="el" href="classprenotazioneaule16_1_1model_1_1_prenotazione.html" title="Rappresenta una singola occorrenza di prenotazione (singola o appartenente a una serie ricorrente).">Prenotazione</a> singola verificando le invarianti di dominio. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">idPrenotazione</td><td>Identificativo univoco della singola occorrenza. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td><a class="el" href="classprenotazioneaule16_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula universitaria e verifica la compatibilità con criteri di ricerca e sostituzione.">Aula</a> assegnata all'occorrenza. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">idPrenotazione</td><td>Identificativo univoco della prenotazione. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td><a class="el" href="classprenotazioneaule16_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula universitaria e verifica la compatibilità con criteri di ricerca e sostituzione.">Aula</a> assegnata alla prenotazione. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">docente</td><td><a class="el" href="classprenotazioneaule16_1_1model_1_1_docente.html" title="Rappresenta un docente universitario responsabile di attività didattiche.">Docente</a> responsabile dell'attività. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">tipoAttivita</td><td>Tipologia di attività didattica. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">denominazione</td><td>Denominazione o titolo dell'attività. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Data della specifica occorrenza. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Data della prenotazione. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">oraInizio</td><td>Orario di inizio dell'attività. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">oraFine</td><td>Orario di fine dell'attività. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">idSerie</td><td>Identificativo condiviso dalla serie ricorrente. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">giorniSettimana</td><td>Giorni della settimana in cui si ripete la ricorrenza. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">dataFineRicorrenza</td><td>Data conclusiva della serie ricorrente. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classprenotazioneaule16_1_1exception_1_1_validazione_exception.html" title="Eccezione controllata lanciata in caso di violazione dei vincoli di dominio o input non validi.">ValidazioneException</a></td><td>Se i campi obbligatori sono nulli/vuoti, oraInizio &gt;= oraFine o i dati di ricorrenza non sono validi. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classprenotazioneaule16_1_1exception_1_1_validazione_exception.html" title="Eccezione controllata lanciata in caso di violazione dei vincoli di dominio o input non validi.">ValidazioneException</a></td><td>Se i campi obbligatori sono nulli/vuoti o oraInizio non precede oraFine. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd>Parametri obbligatori non nulli, oraInizio.isBefore(oraFine), idSerie non vuoto, giorniSettimana non vuoto, dataFineRicorrenza != null </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#abab668394f7e40cd2457b62f76cae17c" title="Indica se la prenotazione appartiene a una serie ricorrente.">isRicorrente()</a> e inizializza l'occorrenza mantenendo le invarianti. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>Parametri obbligatori non nulli, denominazione non vuota, oraInizio.isBefore(oraFine) </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>!isRicorrente() e inizializza l'occorrenza mantenendo le invarianti. </dd></dl>
+
+</div>
+</div>
+<a id="af46aa4cab175cae022e32313ca4c2642" name="af46aa4cab175cae022e32313ca4c2642"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af46aa4cab175cae022e32313ca4c2642">&#9670;&#160;</a></span>Prenotazione() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">prenotazioneaule16.model.Prenotazione.Prenotazione </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>idPrenotazione</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classprenotazioneaule16_1_1model_1_1_aula.html">Aula</a></td>          <td class="paramname"><span class="paramname"><em>aula</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classprenotazioneaule16_1_1model_1_1_docente.html">Docente</a></td>          <td class="paramname"><span class="paramname"><em>docente</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="enumprenotazioneaule16_1_1model_1_1_tipo_attivita.html">TipoAttivita</a></td>          <td class="paramname"><span class="paramname"><em>tipoAttivita</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>denominazione</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalTime</td>          <td class="paramname"><span class="paramname"><em>oraInizio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalTime</td>          <td class="paramname"><span class="paramname"><em>oraFine</em></span>&#160;) throws <a class="el" href="classprenotazioneaule16_1_1exception_1_1_validazione_exception.html">ValidazioneException</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -346,7 +321,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">int prenotazioneaule16.model.Prenotazione.compareTo </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#af46aa4cab175cae022e32313ca4c2642">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>altra</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#abc82c4523e35ab018b756d11240c23cc">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>altra</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -650,7 +625,7 @@ Public Member Functions</h2></td></tr>
           <td class="memname">void prenotazioneaule16.model.Prenotazione.setDataFineRicorrenza </td>
           <td>(</td>
           <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>data</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classprenotazioneaule16_1_1exception_1_1_validazione_exception.html">ValidazioneException</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -785,7 +760,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">boolean prenotazioneaule16.model.Prenotazione.siSovrapponeA </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#af46aa4cab175cae022e32313ca4c2642">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>altra</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#abc82c4523e35ab018b756d11240c23cc">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>altra</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -801,6 +776,26 @@ Public Member Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>true se la data coincide e gli intervalli orari si intersecano, false altrimenti. </dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd>altra != null </dd></dl>
 <dl class="section post"><dt>Postcondition</dt><dd>result == (<a class="el" href="#ac9da41e478511bfa1313f53c81d8cd15">getData()</a>.equals(altra.getData()) &amp;&amp; <a class="el" href="#a07383d415035d3e42846477f3ba77ac8">getOraInizio()</a>.isBefore(altra.getOraFine()) &amp;&amp; <a class="el" href="#a1d3232bc29b811515ddd8817caca32e5">getOraFine()</a>.isAfter(altra.getOraInizio())) </dd></dl>
+
+</div>
+</div>
+<a id="aedad755af7b803f775d83ce358fe3906" name="aedad755af7b803f775d83ce358fe3906"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedad755af7b803f775d83ce358fe3906">&#9670;&#160;</a></span>toString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">String prenotazioneaule16.model.Prenotazione.toString </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce una descrizione testuale sintetica della prenotazione. </p>
+<dl class="section return"><dt>Returns</dt><dd>Stringa con data, fascia oraria, denominazione, aula e docente. </dd></dl>
 
 </div>
 </div>

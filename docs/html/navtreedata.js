@@ -47,7 +47,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_app_8java.html",
-"classprenotazioneaule16_1_1service_1_1_gestore_aule.html#a122d03d45d0d45c434f70d4295588260"
+"classprenotazioneaule16_1_1model_1_1_prenotazione.html#af46aa4cab175cae022e32313ca4c2642"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

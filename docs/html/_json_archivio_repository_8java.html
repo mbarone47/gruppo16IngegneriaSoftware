@@ -114,14 +114,39 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_json_archivio
 
 <p>Specifica dell'implementazione su file JSON dell'interfaccia ArchivioRepository.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>import java.nio.file.Path;</code><br />
+<div class="textblock"><code>import com.google.gson.Gson;</code><br />
+<code>import com.google.gson.GsonBuilder;</code><br />
+<code>import com.google.gson.JsonIOException;</code><br />
+<code>import com.google.gson.JsonParseException;</code><br />
+<code>import com.google.gson.TypeAdapter;</code><br />
+<code>import com.google.gson.stream.JsonReader;</code><br />
+<code>import com.google.gson.stream.JsonToken;</code><br />
+<code>import com.google.gson.stream.JsonWriter;</code><br />
+<code>import java.io.BufferedReader;</code><br />
+<code>import java.io.BufferedWriter;</code><br />
+<code>import java.io.IOException;</code><br />
+<code>import java.nio.charset.StandardCharsets;</code><br />
+<code>import java.nio.file.Files;</code><br />
+<code>import java.nio.file.Path;</code><br />
+<code>import java.time.LocalDate;</code><br />
+<code>import java.time.LocalTime;</code><br />
+<code>import java.time.format.DateTimeParseException;</code><br />
+<code>import java.util.ArrayList;</code><br />
+<code>import java.util.HashMap;</code><br />
+<code>import java.util.List;</code><br />
+<code>import java.util.Locale;</code><br />
+<code>import java.util.Map;</code><br />
 <code>import prenotazioneaule16.exception.ArchivioIOException;</code><br />
+<code>import prenotazioneaule16.exception.ValidazioneException;</code><br />
 <code>import prenotazioneaule16.model.ArchivioDati;</code><br />
+<code>import prenotazioneaule16.model.Aula;</code><br />
+<code>import prenotazioneaule16.model.Docente;</code><br />
+<code>import prenotazioneaule16.model.Prenotazione;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:prenotazioneaule16_2Epersistence_2EJsonArchivioRepository" id="r_prenotazioneaule16_2Epersistence_2EJsonArchivioRepository"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classprenotazioneaule16_1_1persistence_1_1_json_archivio_repository.html">prenotazioneaule16.persistence.JsonArchivioRepository</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Implementa <a class="el" href="interfaceprenotazioneaule16_1_1persistence_1_1_archivio_repository.html" title="Interfaccia che astrae le operazioni di caricamento e salvataggio dell&#39;archivio dati.">ArchivioRepository</a> salvando e caricando l'archivio su file locale JSON in codifica UTF-8.  <a href="classprenotazioneaule16_1_1persistence_1_1_json_archivio_repository.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Implementa <a class="el" href="interfaceprenotazioneaule16_1_1persistence_1_1_archivio_repository.html" title="Contratto astratto per il caricamento e il salvataggio locale dell&#39;archivio completo (aule,...">ArchivioRepository</a> salvando e caricando l'archivio su un unico file locale JSON in codifica UTF-8 mediante scrittura diretta (FI4.1, FI4.2, NF6, NF12).  <a href="classprenotazioneaule16_1_1persistence_1_1_json_archivio_repository.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Packages</h2></td></tr>
@@ -129,6 +154,7 @@ Packages</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Specifica dell'implementazione su file JSON dell'interfaccia ArchivioRepository. </p>
+<p>Implementazione della persistenza dell'archivio su singolo file locale JSON in UTF-8 tramite Gson.</p>
 <dl class="section author"><dt>Author</dt><dd>Gruppo 16 </dd></dl>
 </div></div><!-- contents -->
 </div><!-- doc-content -->

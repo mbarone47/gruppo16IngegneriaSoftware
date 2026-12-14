@@ -119,6 +119,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classprenotazi
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a84bc77f044b439a1a5f2e1a6c03f7f9d" id="r_a84bc77f044b439a1a5f2e1a6c03f7f9d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a84bc77f044b439a1a5f2e1a6c03f7f9d">init</a> (<a class="el" href="classprenotazioneaule16_1_1service_1_1_sistema_prenotazioni.html">SistemaPrenotazioni</a> sistema)</td></tr>
 <tr class="memdesc:a84bc77f044b439a1a5f2e1a6c03f7f9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza il controller collegandolo alla facciata applicativa e popolando la tabella aule.  <br /></td></tr>
+<tr class="memitem:a47f09e8148b0c04f88016b252f3ae99e" id="r_a47f09e8148b0c04f88016b252f3ae99e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a47f09e8148b0c04f88016b252f3ae99e">init</a> (<a class="el" href="classprenotazioneaule16_1_1service_1_1_sistema_prenotazioni.html">SistemaPrenotazioni</a> sistema, Runnable onDatiModificati)</td></tr>
+<tr class="memdesc:a47f09e8148b0c04f88016b252f3ae99e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza il controller collegandolo alla facciata applicativa e al callback di sincronizzazione viste.  <br /></td></tr>
 <tr class="memitem:a0df8245864a5e09420008cd4fae2788b" id="r_a0df8245864a5e09420008cd4fae2788b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0df8245864a5e09420008cd4fae2788b">onInserisciAula</a> ()</td></tr>
 <tr class="memdesc:a0df8245864a5e09420008cd4fae2788b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Avvia il flusso guidato di inserimento di una nuova aula.  <br /></td></tr>
 <tr class="memitem:adc7f5f2d663ccc5aa23f0daa0a9d4ac0" id="r_adc7f5f2d663ccc5aa23f0daa0a9d4ac0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adc7f5f2d663ccc5aa23f0daa0a9d4ac0">onModificaAula</a> ()</td></tr>
@@ -135,7 +137,7 @@ Public Member Functions</h2></td></tr>
 <dl class="section author"><dt>Author</dt><dd>Gruppo 16 </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a84bc77f044b439a1a5f2e1a6c03f7f9d" name="a84bc77f044b439a1a5f2e1a6c03f7f9d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a84bc77f044b439a1a5f2e1a6c03f7f9d">&#9670;&#160;</a></span>init()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a84bc77f044b439a1a5f2e1a6c03f7f9d">&#9670;&#160;</a></span>init() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -158,6 +160,38 @@ Public Member Functions</h2></td></tr>
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd>sistema != null </dd></dl>
 <dl class="section post"><dt>Postcondition</dt><dd>Il controller è pronto a gestire gli eventi della vista Aule. </dd></dl>
+
+</div>
+</div>
+<a id="a47f09e8148b0c04f88016b252f3ae99e" name="a47f09e8148b0c04f88016b252f3ae99e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47f09e8148b0c04f88016b252f3ae99e">&#9670;&#160;</a></span>init() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void prenotazioneaule16.controller.AuleController.init </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classprenotazioneaule16_1_1service_1_1_sistema_prenotazioni.html">SistemaPrenotazioni</a></td>          <td class="paramname"><span class="paramname"><em>sistema</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Runnable</td>          <td class="paramname"><span class="paramname"><em>onDatiModificati</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inizializza il controller collegandolo alla facciata applicativa e al callback di sincronizzazione viste. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">sistema</td><td>Facciata applicativa del sistema. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">onDatiModificati</td><td>Azione da eseguire dopo ogni inserimento, modifica o eliminazione. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>sistema != null </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Il controller è pronto a gestire gli eventi della vista Aule e a notificare le altre viste. </dd></dl>
 
 </div>
 </div>

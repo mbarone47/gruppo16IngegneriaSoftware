@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['ok_0',['OK',['../enumprenotazioneaule16_1_1model_1_1_stato_esito.html#a881faf9c7deedb906415add742910395',1,'prenotazioneaule16::model::StatoEsito']]]
+  ['nessuna_5falternativa_0',['NESSUNA_ALTERNATIVA',['../enumprenotazioneaule16_1_1model_1_1_stato_esito.html#a15a6e1a6613dced344be11797fb9ee6e',1,'prenotazioneaule16::model::StatoEsito']]]
 ];

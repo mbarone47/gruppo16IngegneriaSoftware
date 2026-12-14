@@ -1,7 +1,7 @@
 var classprenotazioneaule16_1_1model_1_1_prenotazione =
 [
-    [ "Prenotazione", "classprenotazioneaule16_1_1model_1_1_prenotazione.html#af46aa4cab175cae022e32313ca4c2642", null ],
     [ "Prenotazione", "classprenotazioneaule16_1_1model_1_1_prenotazione.html#abc82c4523e35ab018b756d11240c23cc", null ],
+    [ "Prenotazione", "classprenotazioneaule16_1_1model_1_1_prenotazione.html#af46aa4cab175cae022e32313ca4c2642", null ],
     [ "compareTo", "classprenotazioneaule16_1_1model_1_1_prenotazione.html#af1825faf0d6dcdd294d7a05be4b1511f", null ],
     [ "equals", "classprenotazioneaule16_1_1model_1_1_prenotazione.html#a1440e288ce45cb7f8e190a3cd48aeafc", null ],
     [ "getAula", "classprenotazioneaule16_1_1model_1_1_prenotazione.html#aa87f86b5dd28389cd7ad12a1c0f0e653", null ],
@@ -27,5 +27,6 @@ var classprenotazioneaule16_1_1model_1_1_prenotazione =
     [ "setOraFine", "classprenotazioneaule16_1_1model_1_1_prenotazione.html#a4a94ee182bc3cb1daac61499d6650bac", null ],
     [ "setOraInizio", "classprenotazioneaule16_1_1model_1_1_prenotazione.html#adc801ea0138e7ce6fcd4df12b9c72b2e", null ],
     [ "setTipoAttivita", "classprenotazioneaule16_1_1model_1_1_prenotazione.html#a95bc893d725191295816578463fa1e89", null ],
-    [ "siSovrapponeA", "classprenotazioneaule16_1_1model_1_1_prenotazione.html#a6ebb1e6fd4f87fe591b315cbe69a9351", null ]
+    [ "siSovrapponeA", "classprenotazioneaule16_1_1model_1_1_prenotazione.html#a6ebb1e6fd4f87fe591b315cbe69a9351", null ],
+    [ "toString", "classprenotazioneaule16_1_1model_1_1_prenotazione.html#aedad755af7b803f775d83ce358fe3906", null ]
 ];

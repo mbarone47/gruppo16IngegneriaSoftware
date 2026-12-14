@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['lezione_0',['LEZIONE',['../enumprenotazioneaule16_1_1model_1_1_tipo_attivita.html#ab9e58256582c61789deee19464602745',1,'prenotazioneaule16::model::TipoAttivita']]]
+  ['esame_0',['ESAME',['../enumprenotazioneaule16_1_1model_1_1_tipo_attivita.html#abccdd0c09fa0926f536cf7febc040998',1,'prenotazioneaule16::model::TipoAttivita']]]
 ];

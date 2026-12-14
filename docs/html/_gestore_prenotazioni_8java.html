@@ -117,8 +117,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_gestore_preno
 <div class="textblock"><code>import java.time.DayOfWeek;</code><br />
 <code>import java.time.LocalDate;</code><br />
 <code>import java.time.LocalTime;</code><br />
+<code>import java.util.ArrayList;</code><br />
+<code>import java.util.Collections;</code><br />
+<code>import java.util.Comparator;</code><br />
+<code>import java.util.Iterator;</code><br />
 <code>import java.util.List;</code><br />
+<code>import java.util.Objects;</code><br />
 <code>import java.util.Set;</code><br />
+<code>import java.util.UUID;</code><br />
 <code>import prenotazioneaule16.exception.ElementoNonTrovatoException;</code><br />
 <code>import prenotazioneaule16.exception.ValidazioneException;</code><br />
 <code>import prenotazioneaule16.model.Aula;</code><br />
@@ -126,6 +132,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_gestore_preno
 <code>import prenotazioneaule16.model.EsitoPrenotazione;</code><br />
 <code>import prenotazioneaule16.model.Prenotazione;</code><br />
 <code>import prenotazioneaule16.model.TipoAttivita;</code><br />
+<code>import prenotazioneaule16.model.StatoEsito;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>

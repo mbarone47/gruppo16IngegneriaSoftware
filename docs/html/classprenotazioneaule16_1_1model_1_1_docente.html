@@ -143,6 +143,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:aea1ce49007f3d334c7aa57c572ef668e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica l'uguaglianza tra due docenti confrontando l'e-mail istituzionale case-insensitive.  <br /></td></tr>
 <tr class="memitem:a1afdc19eda1ed02cc004e9392cc82407" id="r_a1afdc19eda1ed02cc004e9392cc82407"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a1afdc19eda1ed02cc004e9392cc82407">hashCode</a> ()</td></tr>
 <tr class="memdesc:a1afdc19eda1ed02cc004e9392cc82407"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcola l'hashCode coerente con equals sull'e-mail normalizzata in minuscolo.  <br /></td></tr>
+<tr class="memitem:ad1f7ac179103bb5bb14f24add2ebc351" id="r_ad1f7ac179103bb5bb14f24add2ebc351"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#ad1f7ac179103bb5bb14f24add2ebc351">toString</a> ()</td></tr>
+<tr class="memdesc:ad1f7ac179103bb5bb14f24add2ebc351"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce una descrizione testuale sintetica della prenotazione.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Rappresenta un docente universitario responsabile di attività didattiche. </p>
@@ -428,6 +430,26 @@ Public Member Functions</h2></td></tr>
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd>nome != null &amp;&amp; !nome.trim().isEmpty() </dd></dl>
 <dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a4d5a06969501ee4fe336c1710760dd12" title="Restituisce il nome del docente.">getNome()</a>.equals(nome.trim()) </dd></dl>
+
+</div>
+</div>
+<a id="ad1f7ac179103bb5bb14f24add2ebc351" name="ad1f7ac179103bb5bb14f24add2ebc351"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1f7ac179103bb5bb14f24add2ebc351">&#9670;&#160;</a></span>toString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">String prenotazioneaule16.model.Docente.toString </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce una descrizione testuale sintetica della prenotazione. </p>
+<dl class="section return"><dt>Returns</dt><dd>Stringa con data, fascia oraria, denominazione, aula e docente. </dd></dl>
 
 </div>
 </div>

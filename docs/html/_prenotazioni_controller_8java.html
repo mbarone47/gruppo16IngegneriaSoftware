@@ -114,7 +114,45 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_prenotazioni_
 
 <p>Specifica del controller della scheda grafica Gestione Prenotazioni.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>import prenotazioneaule16.service.SistemaPrenotazioni;</code><br />
+<div class="textblock"><code>import java.time.DayOfWeek;</code><br />
+<code>import java.time.LocalDate;</code><br />
+<code>import java.time.LocalTime;</code><br />
+<code>import java.time.format.DateTimeFormatter;</code><br />
+<code>import java.time.format.DateTimeParseException;</code><br />
+<code>import java.util.Collection;</code><br />
+<code>import java.util.EnumSet;</code><br />
+<code>import java.util.List;</code><br />
+<code>import java.util.Optional;</code><br />
+<code>import java.util.Set;</code><br />
+<code>import java.util.stream.Collectors;</code><br />
+<code>import javafx.beans.binding.Bindings;</code><br />
+<code>import javafx.beans.property.SimpleIntegerProperty;</code><br />
+<code>import javafx.beans.property.SimpleStringProperty;</code><br />
+<code>import javafx.collections.FXCollections;</code><br />
+<code>import javafx.collections.ObservableList;</code><br />
+<code>import javafx.fxml.FXML;</code><br />
+<code>import javafx.geometry.Insets;</code><br />
+<code>import javafx.scene.control.Alert;</code><br />
+<code>import javafx.scene.control.Button;</code><br />
+<code>import javafx.scene.control.ButtonBar;</code><br />
+<code>import javafx.scene.control.ButtonType;</code><br />
+<code>import javafx.scene.control.CheckBox;</code><br />
+<code>import javafx.scene.control.ComboBox;</code><br />
+<code>import javafx.scene.control.DatePicker;</code><br />
+<code>import javafx.scene.control.Dialog;</code><br />
+<code>import javafx.scene.control.Label;</code><br />
+<code>import javafx.scene.control.TableColumn;</code><br />
+<code>import javafx.scene.control.TableView;</code><br />
+<code>import javafx.scene.control.TextField;</code><br />
+<code>import javafx.scene.layout.GridPane;</code><br />
+<code>import javafx.scene.layout.HBox;</code><br />
+<code>import prenotazioneaule16.model.Aula;</code><br />
+<code>import prenotazioneaule16.model.Docente;</code><br />
+<code>import prenotazioneaule16.model.EsitoPrenotazione;</code><br />
+<code>import prenotazioneaule16.model.Prenotazione;</code><br />
+<code>import prenotazioneaule16.model.StatoEsito;</code><br />
+<code>import prenotazioneaule16.model.TipoAttivita;</code><br />
+<code>import prenotazioneaule16.service.SistemaPrenotazioni;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>

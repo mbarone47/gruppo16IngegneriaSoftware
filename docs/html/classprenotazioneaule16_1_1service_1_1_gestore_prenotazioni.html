@@ -119,6 +119,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classprenotazi
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a1e193584c03cf2c7937135c259d951c6" id="r_a1e193584c03cf2c7937135c259d951c6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1e193584c03cf2c7937135c259d951c6">GestorePrenotazioni</a> ()</td></tr>
 <tr class="memdesc:a1e193584c03cf2c7937135c259d951c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce un nuovo gestore delle prenotazioni con soglia predefinita di 3 conflitti per ricorrenza.  <br /></td></tr>
+<tr class="memitem:ab542a5cb6bc727ade529a77bff4fe399" id="r_ab542a5cb6bc727ade529a77bff4fe399"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab542a5cb6bc727ade529a77bff4fe399">GestorePrenotazioni</a> (int maxConflittiRicorrenza)</td></tr>
 <tr class="memitem:a9f773eef5f3bffb3f3f9addfb0c7945c" id="r_a9f773eef5f3bffb3f3f9addfb0c7945c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9f773eef5f3bffb3f3f9addfb0c7945c">inizializza</a> (List&lt; <a class="el" href="classprenotazioneaule16_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt; prenotazioniIniziali)</td></tr>
 <tr class="memdesc:a9f773eef5f3bffb3f3f9addfb0c7945c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Popola l'agenda in memoria con le prenotazioni iniziali caricate dalla persistenza.  <br /></td></tr>
 <tr class="memitem:ad5cd4058902797156fe59ff45e8d16db" id="r_ad5cd4058902797156fe59ff45e8d16db"><td class="memItemLeft">List&lt; <a class="el" href="classprenotazioneaule16_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad5cd4058902797156fe59ff45e8d16db">cercaAuleDisponibili</a> (List&lt; <a class="el" href="classprenotazioneaule16_1_1model_1_1_aula.html">Aula</a> &gt; aule, LocalDate data, LocalTime oraInizio, LocalTime oraFine, int capMin, boolean elettr, boolean hw)  throws <a class="el" href="classprenotazioneaule16_1_1exception_1_1_validazione_exception.html">ValidazioneException</a> </td></tr>
@@ -151,6 +152,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:adff848b9f27a771037075bd34f95f8a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Conta il numero di prenotazioni associate a un determinato docente.  <br /></td></tr>
 <tr class="memitem:a155497b4d9eed16b7b86417d14d11057" id="r_a155497b4d9eed16b7b86417d14d11057"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a155497b4d9eed16b7b86417d14d11057">rimuoviCollegateDocente</a> (String email)</td></tr>
 <tr class="memdesc:a155497b4d9eed16b7b86417d14d11057"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove tutte le prenotazioni collegate a un determinato docente (eliminazione a cascata).  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:ac4d445c65a0c83c9f47f728dabdfc53b" id="r_ac4d445c65a0c83c9f47f728dabdfc53b"><td class="memItemLeft">static final int&#160;</td><td class="memItemRight"><a class="el" href="#ac4d445c65a0c83c9f47f728dabdfc53b">DEFAULT_MAX_CONFLITTI_RICORRENZA</a> = 3</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Gestisce l'agenda prenotazioni: disponibilità aule, prevenzione conflitti, algoritmo best-fit e cancellazioni. </p>
@@ -158,7 +163,7 @@ Public Member Functions</h2></td></tr>
 <dl class="section invariant"><dt>Invariant</dt><dd>Nessuna sovrapposizione oraria nella stessa data per la medesima aula o il medesimo docente. </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a1e193584c03cf2c7937135c259d951c6" name="a1e193584c03cf2c7937135c259d951c6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1e193584c03cf2c7937135c259d951c6">&#9670;&#160;</a></span>GestorePrenotazioni()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e193584c03cf2c7937135c259d951c6">&#9670;&#160;</a></span>GestorePrenotazioni() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -174,6 +179,23 @@ Public Member Functions</h2></td></tr>
 
 <p>Costruisce un nuovo gestore delle prenotazioni con soglia predefinita di 3 conflitti per ricorrenza. </p>
 <dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a046dc0db1f444e9c7820a0d5043ab1fb" title="Restituisce tutte le prenotazioni ordinati cronologicamente per data e ora di inizio.">getPrenotazioniOrdinate()</a>.isEmpty() </dd></dl>
+
+</div>
+</div>
+<a id="ab542a5cb6bc727ade529a77bff4fe399" name="ab542a5cb6bc727ade529a77bff4fe399"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab542a5cb6bc727ade529a77bff4fe399">&#9670;&#160;</a></span>GestorePrenotazioni() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">prenotazioneaule16.service.GestorePrenotazioni.GestorePrenotazioni </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>maxConflittiRicorrenza</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -806,6 +828,29 @@ Public Member Functions</h2></td></tr>
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd>Parametri obbligatori non nulli e oraInizio.isBefore(oraFine) </dd></dl>
 <dl class="section post"><dt>Postcondition</dt><dd>result != null e l'archivio prenotazioni in memoria resta invariato. </dd></dl>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="ac4d445c65a0c83c9f47f728dabdfc53b" name="ac4d445c65a0c83c9f47f728dabdfc53b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4d445c65a0c83c9f47f728dabdfc53b">&#9670;&#160;</a></span>DEFAULT_MAX_CONFLITTI_RICORRENZA</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">final int prenotazioneaule16.service.GestorePrenotazioni.DEFAULT_MAX_CONFLITTI_RICORRENZA = 3</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>

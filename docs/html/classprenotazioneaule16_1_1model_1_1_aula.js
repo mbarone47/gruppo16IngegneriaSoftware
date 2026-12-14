@@ -17,5 +17,6 @@ var classprenotazioneaule16_1_1model_1_1_aula =
     [ "setNome", "classprenotazioneaule16_1_1model_1_1_aula.html#adaad7c96685db77b0e55955463371178", null ],
     [ "setPiano", "classprenotazioneaule16_1_1model_1_1_aula.html#afc9482bef0dad1418b6f19545b3b74a3", null ],
     [ "setPostazioniHardware", "classprenotazioneaule16_1_1model_1_1_aula.html#aa71762713cb1e12da6fa982e9afd91ff", null ],
-    [ "soddisfaRequisiti", "classprenotazioneaule16_1_1model_1_1_aula.html#af520defa96048caaadd677efebdcce4f", null ]
+    [ "soddisfaRequisiti", "classprenotazioneaule16_1_1model_1_1_aula.html#af520defa96048caaadd677efebdcce4f", null ],
+    [ "toString", "classprenotazioneaule16_1_1model_1_1_aula.html#afefd277762862931c162166dc576e1fe", null ]
 ];

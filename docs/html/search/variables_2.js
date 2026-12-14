@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['esame_0',['ESAME',['../enumprenotazioneaule16_1_1model_1_1_tipo_attivita.html#abccdd0c09fa0926f536cf7febc040998',1,'prenotazioneaule16::model::TipoAttivita']]]
+  ['default_5fmax_5fconflitti_5fricorrenza_0',['DEFAULT_MAX_CONFLITTI_RICORRENZA',['../classprenotazioneaule16_1_1service_1_1_gestore_prenotazioni.html#ac4d445c65a0c83c9f47f728dabdfc53b',1,'prenotazioneaule16::service::GestorePrenotazioni']]]
 ];
