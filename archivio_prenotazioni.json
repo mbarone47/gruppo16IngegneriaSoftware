@@ -1,30 +1,5 @@
 {
-  "aule": [
-    {
-      "codice": "02",
-      "nome": "B",
-      "edificio": "E2",
-      "piano": 0,
-      "capienza": 190,
-      "elettrificata": false,
-      "postazioniHardware": false
-    },
-    {
-      "codice": "01",
-      "nome": "A",
-      "edificio": "E2",
-      "piano": 0,
-      "capienza": 200,
-      "elettrificata": false,
-      "postazioniHardware": false
-    }
-  ],
-  "docenti": [
-    {
-      "emailIstituzionale": "v.zampoli@docenti.unisa.it",
-      "nome": "Vittorio",
-      "cognome": "Zampoli"
-    }
-  ],
+  "aule": [],
+  "docenti": [],
   "prenotazioni": []
 }
