@@ -35,6 +35,12 @@ public class MainController {
      */
     public void init(SistemaPrenotazioni sistema) {
         this.sistema = sistema;
+        Runnable aggiorna = new Runnable() {
+            @Override
+            public void run() {
+                aggiornaTutteLeViste();
+            }
+        };
 
         if (auleController != null) {
             auleController.init(sistema);
