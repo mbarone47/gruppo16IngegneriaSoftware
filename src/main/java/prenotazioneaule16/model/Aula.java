@@ -44,8 +44,7 @@ public class Aula implements Comparable<Aula> {
      * @pre codice != null && !codice.trim().isEmpty() && nome != null && !nome.trim().isEmpty() && edificio != null && !edificio.trim().isEmpty() && capienza > 0
      * @post Inizializza l'aula mantenendo l'immutabilità del codice.
      */
-    public Aula(String codice, String nome, String edificio, int piano, int capienza,
-                boolean elettrificata, boolean postazioniHardware) throws ValidazioneException {
+    public Aula(String codice, String nome, String edificio, int piano, int capienza, boolean elettrificata, boolean postazioniHardware) throws ValidazioneException {
          if (codice == null || codice.trim().isEmpty()) {
             throw new ValidazioneException("Il codice dell'aula non può essere nullo o vuoto.");
         }

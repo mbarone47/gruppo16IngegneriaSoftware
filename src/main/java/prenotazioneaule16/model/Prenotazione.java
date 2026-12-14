@@ -56,7 +56,7 @@ public class Prenotazione implements Comparable<Prenotazione> {
      */
     public Prenotazione(String idPrenotazione, Aula aula, Docente docente, TipoAttivita tipoAttivita,String denominazione, LocalDate data, LocalTime oraInizio, LocalTime oraFine,String idSerie, Set<DayOfWeek> giorniSettimana, LocalDate dataFineRicorrenza) throws ValidazioneException {
         this.idPrenotazione = validaTesto(idPrenotazione, "L'identificativo della prenotazione è obbligatorio.");
-        this.aula = Objects.requireNonNull(aula, ""); // gestito sotto con ValidazioneException
+        this.aula = aula;
         this.docente = docente;
         this.tipoAttivita = tipoAttivita;
 
