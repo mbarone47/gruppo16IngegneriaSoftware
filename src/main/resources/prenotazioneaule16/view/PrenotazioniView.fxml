@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="560.0" prefWidth="1000.0" spacing="10.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="prenotazioneaule16.controller.PrenotazioniController">
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+   <children>
+      <Label style="-fx-font-weight: bold;" text="Ricerca Aule Disponibili" />
+      <HBox alignment="CENTER_LEFT" spacing="10.0">
+         <children>
+            <Label text="Data" />
+            <DatePicker fx:id="dpDataDisp" prefWidth="130.0" />
+            <Label text="Dalle" />
+            <TextField fx:id="txtOraInizioDisp" prefWidth="65.0" promptText="HH:mm" />
+            <Label text="Alle" />
+            <TextField fx:id="txtOraFineDisp" prefWidth="65.0" promptText="HH:mm" />
+            <Label text="Capienza min" />
+            <TextField fx:id="txtCapienzaDisp" prefWidth="55.0" />
+            <CheckBox fx:id="chkElettrificataDisp" mnemonicParsing="false" text="Elettrificata" />
+            <CheckBox fx:id="chkHardwareDisp" mnemonicParsing="false" text="Pos. Hardware" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button mnemonicParsing="false" onAction="#onCercaDisponibili" text="Cerca Disponibili" />
+         </children>
+      </HBox>
+      <TableView fx:id="tabellaDisponibili" prefHeight="135.0">
+        <columns>
+            <TableColumn fx:id="colDispCodice" prefWidth="100.0" text="Codice" />
+            <TableColumn fx:id="colDispNome" prefWidth="200.0" text="Nome" />
+            <TableColumn fx:id="colDispEdificio" prefWidth="150.0" text="Edificio" />
+            <TableColumn fx:id="colDispPiano" prefWidth="80.0" text="Piano" />
+            <TableColumn fx:id="colDispCapienza" prefWidth="100.0" text="Capienza" />
+            <TableColumn fx:id="colDispDotazioni" prefWidth="250.0" text="Dotazioni" />
+        </columns>
+      </TableView>
+      <Separator />
+      <Label style="-fx-font-weight: bold;" text="Agenda Prenotazioni" />
+      <HBox alignment="CENTER_LEFT" spacing="10.0">
+         <children>
+            <Label text="Aula" />
+            <ComboBox fx:id="cbFiltroAula" prefWidth="180.0" />
+            <Label text="Docente" />
+            <ComboBox fx:id="cbFiltroDocente" prefWidth="220.0" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button mnemonicParsing="false" onAction="#onFiltra" prefWidth="60.0" text="Filtra" />
+            <Button mnemonicParsing="false" onAction="#onResetFiltri" prefWidth="100.0" text="Azzera filtri" />
+         </children>
+      </HBox>
+      <TableView fx:id="tabellaPrenotazioni" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colData" prefWidth="100.0" text="Data" />
+            <TableColumn fx:id="colOrario" prefWidth="110.0" text="Fascia Oraria" />
+            <TableColumn fx:id="colAula" prefWidth="120.0" text="Aula" />
+            <TableColumn fx:id="colDocente" prefWidth="180.0" text="Docente" />
+            <TableColumn fx:id="colTipo" prefWidth="110.0" text="Tipologia" />
+            <TableColumn fx:id="colDenominazione" prefWidth="200.0" text="Denominazione" />
+            <TableColumn fx:id="colRicorrente" prefWidth="90.0" text="Ricorrente" />
+        </columns>
+      </TableView>
+      <HBox alignment="CENTER_LEFT" spacing="10.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#onNuovaPrenotazione" text="Nuova Prenotazione" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnCancellaSingola" mnemonicParsing="false" onAction="#onCancellaSingola" text="Elimina Occorrenza" />
+            <Button fx:id="btnCancellaSerie" mnemonicParsing="false" onAction="#onCancellaSerieFutura" text="Elimina Serie Futura" />
+         </children>
+      </HBox>
+   </children>
+</VBox>
