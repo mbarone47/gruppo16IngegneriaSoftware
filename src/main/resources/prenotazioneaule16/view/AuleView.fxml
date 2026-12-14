@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="560.0" prefWidth="1000.0" spacing="10.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="prenotazioneaule16.controller.AuleController">
+<VBox prefHeight="560.0" prefWidth="1000.0" spacing="10.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="prenotazioneaule16.controller.AuleController">
    <padding>
       <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
    </padding>
@@ -27,8 +27,8 @@
             <CheckBox fx:id="chkElettrificataFiltro" mnemonicParsing="false" text="Elettrificata" />
             <CheckBox fx:id="chkHardwareFiltro" mnemonicParsing="false" text="Pos. Hardware" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button mnemonicParsing="false" onAction="#onCercaAule" prefWidth="60.0" text="Cerca" />
-            <Button mnemonicParsing="false" onAction="#onResetFiltri" prefWidth="100.0" text="Azzera filtri" />
+            <Button mnemonicParsing="false" onAction="#onCercaAule" prefHeight="25.0" prefWidth="95.0" text="Cerca" />
+            <Button mnemonicParsing="false" onAction="#onResetFiltri" prefHeight="25.0" prefWidth="140.0" text="Azzera filtri" />
          </children>
       </HBox>
       <TableView fx:id="tabellaAule" VBox.vgrow="ALWAYS">

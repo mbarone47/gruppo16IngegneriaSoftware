@@ -61,8 +61,8 @@
             <Label text="Docente" />
             <ComboBox fx:id="cbFiltroDocente" prefWidth="220.0" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button mnemonicParsing="false" onAction="#onFiltra" prefWidth="60.0" text="Filtra" />
-            <Button mnemonicParsing="false" onAction="#onResetFiltri" prefWidth="100.0" text="Azzera filtri" />
+            <Button mnemonicParsing="false" onAction="#onFiltra" prefWidth="95.0" text="Filtra" />
+            <Button mnemonicParsing="false" onAction="#onResetFiltri" prefWidth="140.0" text="Azzera filtri" />
          </children>
       </HBox>
       <TableView fx:id="tabellaPrenotazioni" VBox.vgrow="ALWAYS">
