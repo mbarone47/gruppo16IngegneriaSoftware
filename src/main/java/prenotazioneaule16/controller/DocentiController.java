@@ -53,7 +53,8 @@ public class DocentiController {
     private Button btnModifica;
     @FXML
     private Button btnElimina;
-
+    
+    private Runnable onDatiModificati;
     private SistemaPrenotazioni sistema;
     private final ObservableList<Docente> datiDocenti = FXCollections.observableArrayList();
      
@@ -80,6 +81,21 @@ public class DocentiController {
         aggiornaTabella(sistema.getDocentiOrdinati());
     }
 
+    /**
+     * @brief Inizializza il controller collegandolo alla facciata applicativa e al callback di sincronizzazione viste.
+     * @param[in] sistema Facciata applicativa del sistema.
+     * @param[in] onDatiModificati Azione da eseguire dopo ogni inserimento, modifica o eliminazione.
+     * @pre sistema != null
+     * @post Il controller è pronto a gestire gli eventi della vista Docenti e a notificare le altre viste.
+     */
+    public void init(SistemaPrenotazioni sistema, Runnable onDatiModificati) {
+        this.onDatiModificati = onDatiModificati;
+        init(sistema);
+    }
+    
+    
+    
+    
     /**
      * @brief Avvia il flusso guidato di inserimento di un nuovo docente.
      * @post Se confermato e valido, il nuovo docente è salvato e visualizzato in ordine alfabetico.
@@ -130,6 +146,7 @@ public class DocentiController {
             try {
                 sistema.cancellaDocente(selezionato.getEmailIstituzionale());
                 aggiornaTabella(sistema.getDocentiOrdinati());
+                notificaModifica();
             } catch (Exception e) {
                 mostraErrore("Errore eliminazione", e.getMessage());
             }
@@ -223,6 +240,7 @@ public class DocentiController {
                     sistema.inserisciDocente(docente);
                 }
                 aggiornaTabella(sistema.getDocentiOrdinati());
+                notificaModifica();
             } catch (Exception e) {
                 mostraErrore("Errore salvataggio docente", e.getMessage());
             }
@@ -244,4 +262,12 @@ public class DocentiController {
         alert.setContentText(messaggio);
         alert.showAndWait();    
     }
+    private void notificaModifica() {
+        if (onDatiModificati != null) {
+            onDatiModificati.run();
+        }
+    }
+    
+    
+    
 }
