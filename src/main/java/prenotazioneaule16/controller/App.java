@@ -57,6 +57,9 @@ public class App extends Application {
         mainController.init(this.sistema);
 
         Scene scene = new Scene(root);
+        
+        scene.getStylesheets().add(getClass().getResource("/prenotazioneaule16/view/stile.css").toExternalForm());
+        
         primaryStage.setTitle("Sistema di Gestione e Prenotazione Aule Universitarie");
         primaryStage.setScene(scene);
         primaryStage.show();
